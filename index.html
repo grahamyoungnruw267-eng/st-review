@@ -1224,6 +1224,143 @@
         body.quiz-mode #view-quiz .qa, body.quiz-mode #view-quiz .bh-sec { scroll-margin-top: calc(var(--chrome-h, 150px) + 14px); }
       }
 
+
+      /* ---------- 随机抽查（照「背单词」抽查卡的形式） ---------- */
+      .tab-row-inner { display: flex; gap: 8px; align-items: stretch; }
+      #tabs, #quizTabs { flex: 1; min-width: 0; }
+      #rqOpenBtn {
+        display: none; flex: none; align-items: center; gap: 7px;
+        border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line));
+        background: var(--surface); color: var(--accent);
+        border-radius: 14px; padding: 0 16px;
+        font-family: var(--serif); font-size: 14.5px; font-weight: 900;
+        letter-spacing: 0.06em; white-space: nowrap; box-shadow: var(--shadow);
+      }
+      body.quiz-mode #rqOpenBtn { display: flex; }
+      #rqOpenBtn svg { color: var(--gold); flex: none; }
+      #rqOpenBtn:hover { border-color: var(--gold); }
+      #rqOpenBtn:active { transform: scale(0.97); }
+      #rqOpenBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      @media (max-width: 560px) {
+        #rqOpenBtn { padding: 0 12px; font-size: 13.5px; letter-spacing: 0.02em; }
+        #rqOpenBtn svg { display: none; }
+      }
+      .rq-overlay {
+        position: fixed; inset: 0; z-index: 150;
+        background: rgba(4, 20, 16, 0.56);
+        backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+        display: none; align-items: flex-end; justify-content: center;
+      }
+      .rq-overlay.open { display: flex; }
+      .rq-sheet {
+        background: var(--surface); color: var(--ink);
+        width: 100%; max-width: 620px; max-height: 92dvh; overflow-y: auto;
+        border: 1px solid var(--line); border-bottom: 0;
+        border-radius: 22px 22px 0 0; padding: 18px 18px 18px;
+        padding-bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        box-shadow: 0 -8px 40px rgba(3, 20, 15, 0.35);
+        animation: rqIn 0.2s ease;
+      }
+      @keyframes rqIn { from { opacity: 0; transform: translateY(14px); } }
+      @media (min-width: 640px) {
+        .rq-overlay { align-items: center; padding: 20px; }
+        .rq-sheet { border-radius: 20px; border-bottom: 1px solid var(--line); padding: 20px 22px; }
+      }
+      .rq-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .rq-title {
+        font-family: var(--serif); font-size: 18px; font-weight: 900; letter-spacing: 0.04em;
+        display: flex; align-items: center; gap: 9px;
+      }
+      .rq-title .star { color: var(--gold); display: flex; }
+      .rq-close {
+        width: 38px; height: 38px; flex: none; border: 0; border-radius: 50%;
+        background: var(--surface-2); color: var(--muted); font-size: 15px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .rq-close:active { transform: scale(0.95); }
+      .rq-label { font-size: 11.5px; font-weight: 700; color: var(--faint); letter-spacing: 0.18em; margin: 16px 0 7px; }
+      .rq-scopes { display: flex; flex-wrap: wrap; gap: 6px; }
+      .rq-chip {
+        min-height: 36px; border: 1px solid var(--line); background: var(--surface);
+        color: var(--muted); border-radius: 999px; padding: 4px 14px;
+        font-family: var(--serif); font-size: 13.5px; font-weight: 700;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+      }
+      .rq-chip .nc { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--faint); margin-left: 5px; }
+      .rq-chip:hover { color: var(--accent); border-color: var(--accent); }
+      .rq-chip[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--solid-ink); }
+      .rq-chip[aria-pressed="true"] .nc { color: #d8c491; }
+      .rq-chip:active { transform: scale(0.97); }
+      .rq-card {
+        margin-top: 16px; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 16px; padding: 20px 18px 18px;
+      }
+      .rq-teaser {
+        display: none; width: 100%; border: 0; background: transparent; color: inherit;
+        padding: 14px 6px 10px; text-align: center;
+      }
+      .rq-card.is-waiting .rq-teaser { display: block; }
+      .rq-card.is-waiting .rq-question { display: none; }
+      .rq-teaser-orb {
+        width: 64px; height: 64px; margin: 0 auto 13px; border-radius: 50%;
+        background: linear-gradient(140deg, #0d5c4a, #063228 78%); color: #e8d5a4;
+        box-shadow: inset 0 0 0 1.5px rgba(201, 164, 92, 0.7), 0 0 0 0 color-mix(in srgb, var(--gold) 40%, transparent);
+        display: grid; place-items: center;
+        font-family: var(--serif); font-size: 30px; font-weight: 900;
+        animation: rqPulse 1.1s ease-in-out infinite;
+      }
+      @keyframes rqPulse {
+        0% { transform: scale(1); box-shadow: inset 0 0 0 1.5px rgba(201, 164, 92, 0.7), 0 0 0 0 color-mix(in srgb, var(--gold) 40%, transparent); }
+        55% { transform: scale(1.07); box-shadow: inset 0 0 0 1.5px rgba(201, 164, 92, 0.7), 0 0 0 12px transparent; }
+        100% { transform: scale(1); box-shadow: inset 0 0 0 1.5px rgba(201, 164, 92, 0.7), 0 0 0 0 transparent; }
+      }
+      .rq-teaser-title { display: block; font-family: var(--serif); font-size: 17.5px; font-weight: 900; line-height: 1.4; }
+      .rq-teaser-sub { display: block; margin-top: 5px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+      .rq-teaser-dots { display: flex; gap: 6px; justify-content: center; margin-top: 13px; }
+      .rq-teaser-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: block; animation: rqDot 0.9s ease-in-out infinite; }
+      .rq-teaser-dots i:nth-child(2) { animation-delay: 0.15s; }
+      .rq-teaser-dots i:nth-child(3) { animation-delay: 0.3s; }
+      @keyframes rqDot { 0%, 100% { transform: translateY(0); opacity: 0.45; } 50% { transform: translateY(-5px); opacity: 1; } }
+      .rq-question.rq-enter { animation: rqEnter 0.32s ease; }
+      @keyframes rqEnter { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+      @media (prefers-reduced-motion: reduce) {
+        .rq-sheet, .rq-teaser-orb, .rq-teaser-dots i, .rq-question.rq-enter { animation: none !important; }
+      }
+      .rq-meta { text-align: center; font-size: 12px; color: var(--faint); font-weight: 700; letter-spacing: 0.04em; line-height: 1.6; }
+      .rq-prompt {
+        font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.7;
+        letter-spacing: 0.01em; text-align: center; margin: 12px 2px 4px; overflow-wrap: anywhere;
+      }
+      .rq-prompt .blank { width: 3em; }
+      .rq-answer { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+      .rq-answer-hidden { min-height: 40px; display: flex; align-items: center; justify-content: center; color: var(--gold); opacity: 0.55; }
+      .rq-answer .quiz-answer { margin-bottom: 12px !important; }
+      .rq-ans-label {
+        font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: var(--gold);
+        margin: 0 0 4px;
+      }
+      .rq-answer .pts { margin-top: 4px; }
+      .rq-answer .quiz-exp { font-size: 15px; line-height: 1.9; margin: 0; }
+      .rq-answer .quiz-exp b { color: var(--faint); font-weight: 700; }
+      .rq-answer .kq-ref { margin: 12px 0 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
+      .rq-answer .kq-ref b { color: var(--faint); font-weight: 700; }
+      .rq-actions { display: flex; gap: 8px; margin-top: 14px; }
+      .rq-actions[hidden], .rq-answer-hidden[hidden] { display: none; }
+      .rq-btn {
+        flex: 1; min-height: 48px; min-width: 0;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 13px; padding: 0 8px;
+        font-size: 14.5px; font-weight: 700; letter-spacing: 0.04em; box-shadow: var(--shadow);
+      }
+      .rq-btn.primary { background: var(--solid); color: var(--solid-ink); border-color: var(--solid); }
+      .rq-btn:active { transform: scale(0.98); }
+      .rq-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+      .rq-btn:focus-visible, .rq-chip:focus-visible, .rq-close:focus-visible, .rq-teaser:focus-visible {
+        outline: 2px solid var(--gold); outline-offset: 2px;
+      }
+      .rq-count { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+      @media print { #rqOpenBtn, .rq-overlay { display: none !important; } }
+
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -1275,6 +1412,7 @@
       <div class="wrap tab-row-inner">
         <nav class="tabs" id="tabs" role="tablist" aria-label="资料六部分"></nav>
         <nav class="tabs" id="quizTabs" role="tablist" aria-label="自测三部分"></nav>
+        <button type="button" id="rqOpenBtn" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>随机抽查</button>
       </div>
     </div>
     </div></div>
@@ -1352,6 +1490,38 @@
             <button type="button" class="kj-fit-btn" id="kjFit" disabled>整页</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="rq-overlay" id="rqOverlay" aria-hidden="true">
+      <div class="rq-sheet" id="rqSheet" role="dialog" aria-modal="true" aria-label="随机抽查">
+        <div class="rq-head">
+          <div class="rq-title"><span class="star" id="rqStar"></span>随机抽查</div>
+          <button type="button" class="rq-close" id="rqClose" aria-label="关闭随机抽查">✕</button>
+        </div>
+        <div class="rq-label">范围</div>
+        <div class="rq-scopes" id="rqScopes" role="group" aria-label="抽查范围"></div>
+        <div class="rq-card is-waiting" id="rqCard">
+          <button type="button" class="rq-teaser" id="rqTeaser" aria-label="出第一题">
+            <span class="rq-teaser-orb" aria-hidden="true">?</span>
+            <span class="rq-teaser-title">第一题已备好</span>
+            <span class="rq-teaser-sub">点一下，出题</span>
+            <span class="rq-teaser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <div class="rq-question" id="rqQuestion">
+            <div class="rq-meta" id="rqMeta"></div>
+            <div class="rq-prompt" id="rqPrompt"></div>
+            <div class="rq-answer">
+              <div class="rq-answer-hidden" id="rqAnswerHint"></div>
+              <div id="rqAnswerBody" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="rq-actions" id="rqActions" hidden>
+          <button type="button" class="rq-btn" id="rqRevealBtn">显示答案</button>
+          <button type="button" class="rq-btn primary" id="rqNextBtn">下一题 →</button>
+        </div>
+        <div class="rq-count" id="rqCount"></div>
       </div>
     </div>
 
@@ -4490,6 +4660,147 @@
           topNavScroll();
         });
       });
+
+      /* ---------- 随机抽查（照「背单词」抽查卡的形式） ----------
+         自测页签旁的「随机抽查」弹出抽查卡：先选范围，点一下才出第一题，
+         答案藏着，显示后点下一题接着抽，同一题不会连着出两次。
+         题池就是自测区已有的填空、思考题、考前答疑，文字与各栏里一字不差。 */
+      var RQ_POOL = [];
+      QUIZ.forEach(function (sec) {
+        var p = sec.title.split(" · ");
+        sec.qs.forEach(function (q) {
+          RQ_POOL.push({
+            id: "fill-" + q[0], scopes: ["all", "fill", p[0]],
+            meta: "填空自测 · " + sec.title + " · 第 " + q[0] + " 题",
+            prompt: quizStem(q[1], ""),
+            answer: '<p class="quiz-answer"><span class="ak">答案</span>' +
+              '<span class="av">' + esc(q[2]) + "</span></p>" +
+              '<p class="quiz-exp"><b>解析</b>　' + richBold(q[3]) + "</p>" +
+              '<p class="kq-ref"><b>出处</b>　' + rich(q[4]) + "</p>"
+          });
+        });
+      });
+      THINK_ITEMS.forEach(function (it, i) {
+        RQ_POOL.push({
+          id: "think-" + (i + 1), scopes: ["all", "think"],
+          meta: "思考题 · 第 " + (i + 1) + " 道",
+          prompt: rich(it),
+          answer: '<p class="rq-ans-label">答题框架</p><ul class="pts">' +
+            (THINK_DETAIL[i] || []).map(function (x) { return "<li>" + richBold(x) + "</li>"; }).join("") + "</ul>"
+        });
+      });
+      KAOQIAN.forEach(function (sec) {
+        sec.qs.forEach(function (q) {
+          RQ_POOL.push({
+            id: "kq-" + q[0], scopes: ["all", "kq"],
+            meta: "考前答疑 · " + sec.title + " · " + q[1] + " · 第 " + q[0] + " 题",
+            prompt: rich(q[2]),
+            answer: '<p class="rq-ans-label">答题要点</p><ul class="pts">' +
+              q[3].map(function (x) { return "<li>" + richBold(x) + "</li>"; }).join("") + "</ul>" +
+              '<p class="kq-ref"><b>出处</b>　' + rich(q[4]) + "</p>"
+          });
+        });
+      });
+      var rqScope = "all", rqCurrent = null, rqRevealed = false;
+      var rqDrawn = 0, rqStarted = false;
+      var rqOverlay = document.getElementById("rqOverlay");
+      var rqSheet = document.getElementById("rqSheet");
+      function rqPool() {
+        return RQ_POOL.filter(function (it) { return it.scopes.indexOf(rqScope) >= 0; });
+      }
+      function rqShowTeaser() {
+        rqStarted = false;
+        document.getElementById("rqCard").classList.add("is-waiting");
+        document.getElementById("rqActions").hidden = true;
+        document.getElementById("rqCount").textContent = "当前范围共 " + rqPool().length + " 道";
+      }
+      function rqRender(fresh) {
+        if (!rqCurrent) return;
+        document.getElementById("rqMeta").textContent = rqCurrent.meta;
+        document.getElementById("rqPrompt").innerHTML = rqCurrent.prompt;
+        var body = document.getElementById("rqAnswerBody");
+        body.innerHTML = rqCurrent.answer;
+        body.hidden = !rqRevealed;
+        document.getElementById("rqAnswerHint").hidden = rqRevealed;
+        var rb = document.getElementById("rqRevealBtn");
+        rb.textContent = rqRevealed ? "已显示答案" : "显示答案";
+        rb.disabled = rqRevealed;
+        document.getElementById("rqCount").textContent =
+          "已抽查 " + rqDrawn + " 题 · 当前范围共 " + rqPool().length + " 道";
+        if (fresh) {
+          var q = document.getElementById("rqQuestion");
+          q.classList.remove("rq-enter"); void q.offsetWidth; q.classList.add("rq-enter");
+          rqSheet.scrollTop = 0;
+        }
+      }
+      function rqPick() {
+        var pool = rqPool();
+        if (!pool.length) return;
+        var next = pool[Math.floor(Math.random() * pool.length)], guard = 0;
+        while (pool.length > 1 && rqCurrent && next.id === rqCurrent.id && guard < 12) {
+          next = pool[Math.floor(Math.random() * pool.length)];
+          guard += 1;
+        }
+        rqCurrent = next;
+        rqRevealed = false;
+        rqDrawn += 1;
+        rqRender(true);
+      }
+      (function rqBuildScopes() {
+        var scopes = [["all", "全部"], ["fill", "填空"], ["事件", "事件"], ["人物", "人物"],
+                      ["基本知识", "基本知识"], ["think", "思考题"], ["kq", "考前答疑"]];
+        document.getElementById("rqScopes").innerHTML = scopes.map(function (c) {
+          var n = RQ_POOL.filter(function (it) { return it.scopes.indexOf(c[0]) >= 0; }).length;
+          return '<button type="button" class="rq-chip" data-scope="' + c[0] +
+            '" aria-pressed="' + (c[0] === "all") + '">' + c[1] +
+            '<span class="nc">' + n + "</span></button>";
+        }).join("");
+        document.getElementById("rqStar").innerHTML = STAR(18);
+        document.getElementById("rqAnswerHint").innerHTML = STAR(22);
+      })();
+      function rqOpen() {
+        rqOverlay.classList.add("open");
+        rqOverlay.setAttribute("aria-hidden", "false");
+        document.documentElement.style.overflow = "hidden";
+        rqCurrent = null;
+        rqRevealed = false;
+        rqDrawn = 0;
+        rqShowTeaser();
+        document.getElementById("rqTeaser").focus();
+      }
+      function rqClose() {
+        rqOverlay.classList.remove("open");
+        rqOverlay.setAttribute("aria-hidden", "true");
+        document.documentElement.style.overflow = "";
+        document.getElementById("rqOpenBtn").focus();
+      }
+      document.getElementById("rqOpenBtn").addEventListener("click", rqOpen);
+      document.getElementById("rqClose").addEventListener("click", rqClose);
+      rqOverlay.addEventListener("click", function (e) { if (e.target === rqOverlay) rqClose(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && rqOverlay.classList.contains("open")) rqClose();
+      });
+      document.getElementById("rqScopes").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-scope]");
+        if (!btn || btn.dataset.scope === rqScope) return;
+        rqScope = btn.dataset.scope;
+        document.querySelectorAll("#rqScopes .rq-chip").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.scope === rqScope));
+        });
+        if (rqStarted) rqPick(); else rqShowTeaser();
+      });
+      document.getElementById("rqTeaser").addEventListener("click", function () {
+        if (rqStarted) return;
+        rqStarted = true;
+        document.getElementById("rqCard").classList.remove("is-waiting");
+        document.getElementById("rqActions").hidden = false;
+        rqPick();
+      });
+      document.getElementById("rqRevealBtn").addEventListener("click", function () {
+        rqRevealed = true;
+        rqRender(false);
+      });
+      document.getElementById("rqNextBtn").addEventListener("click", rqPick);
 
       /* ---------- 资料 / 自测切换 ----------
          两区的搜索词各记各的，切换回来还是刚才的样子；
