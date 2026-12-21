@@ -1344,6 +1344,8 @@
       .rq-answer .quiz-exp b { color: var(--faint); font-weight: 700; }
       .rq-answer .kq-ref { margin: 12px 0 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
       .rq-answer .kq-ref b { color: var(--faint); font-weight: 700; }
+      /* 必会答案借用问答栏的排版（含阿拉伯语原文的金框），只是不要那栏的缩进 */
+      .rq-answer .qa-ans { padding: 0; }
       .rq-actions { display: flex; gap: 8px; margin-top: 14px; }
       .rq-actions[hidden], .rq-answer-hidden[hidden] { display: none; }
       .rq-btn {
@@ -1378,13 +1380,17 @@
       }
 
       /* ---------- 双历时间轴 / 对比图谱 ---------- */
-      /* 资料区现在八个页签：中窄屏排四加四，免得标签挤成一团 */
+      /* 资料区现在九个页签：中窄屏排三乘三，免得标签挤成一团 */
       @media (max-width: 820px) {
-        #tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; }
+        #tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; }
         #tabs .tab { padding: 6px 1px 5px; min-height: 44px; }
       }
-      @media (max-width: 560px) {
+      @media (min-width: 821px) and (max-width: 1040px) {
+        #tabs .tab { padding: 6px 1px 5px; }
         #tabs .tab .t { font-size: 13px; }
+      }
+      @media (max-width: 560px) {
+        #tabs .tab .t { font-size: 13.5px; }
         #tabs .tab .c { font-size: 9.5px; }
       }
       .axis-note, .cmp-note { color: var(--muted); font-size: 14px; line-height: 1.75; margin: -6px 0 16px; max-width: 760px; }
@@ -1572,6 +1578,61 @@
         transform: rotate(45deg); border-radius: 2px; background: var(--gold);
         box-shadow: 0 0 0 3px var(--bg);
       }
+      /* 条文清单：五项按时间排，条文逐条编号，背的时候一条一条对 */
+      .clause-wrap { max-width: 860px; margin: 0 auto; }
+      .clause-card {
+        padding: 20px 22px 18px; margin-bottom: 14px;
+        scroll-margin-top: calc(var(--chrome-h, 150px) + 18px);
+      }
+      .clause-card.flash { background: var(--gold-soft); }
+      .cl-head { display: flex; gap: 16px; align-items: flex-start; }
+      .cl-head .no {
+        flex: none; font-family: var(--serif); font-weight: 900; color: var(--gold);
+        font-size: 24px; line-height: 1.3; min-width: 36px;
+      }
+      .cl-titles { flex: 1; min-width: 0; }
+      .cl-title {
+        font-family: var(--serif); font-weight: 900; font-size: 20px;
+        letter-spacing: 0.02em; line-height: 1.45;
+      }
+      .cl-date { font-size: 13px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+      .cl-count {
+        flex: none; font-size: 12px; color: var(--muted);
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 2px 11px; margin-top: 4px; white-space: nowrap;
+      }
+      .cl-ctx { color: var(--muted); font-size: 14.5px; line-height: 1.8; margin: 10px 0 4px 52px; }
+      .cl-ctx b { color: var(--ink); }
+      .clause-list { list-style: none; counter-reset: clause; margin: 12px 0 2px 52px; padding: 0; }
+      .clause-list li {
+        counter-increment: clause; position: relative;
+        padding: 9px 0 9px 42px; border-top: 1px dashed var(--line);
+        font-size: 15.5px; line-height: 1.8;
+      }
+      .clause-list li::before {
+        content: counter(clause); position: absolute; left: 0; top: 9px;
+        width: 27px; height: 27px; border-radius: 50%;
+        border: 1.5px solid color-mix(in srgb, var(--gold) 65%, var(--line));
+        background: var(--gold-soft); color: var(--gold);
+        font-family: var(--serif); font-weight: 900; font-size: 13.5px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .clause-list b { color: var(--accent); }
+      .cl-key {
+        margin: 13px 0 2px 52px; background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 11px;
+        font-size: 14px; line-height: 1.8;
+      }
+      .cl-key .cb-k { color: var(--gold); }
+      .cl-key b { color: var(--accent); }
+      @media (max-width: 560px) {
+        .clause-card { padding: 17px 16px 15px; }
+        .cl-head { gap: 11px; }
+        .cl-head .no { min-width: 30px; font-size: 21px; }
+        .cl-title { font-size: 18.5px; }
+        .cl-ctx, .clause-list, .cl-key { margin-left: 0; }
+        .clause-list li { font-size: 15px; padding-left: 39px; }
+      }
       @media print {
         .axis-scale, .axis-filters { display: none !important; }
         .axis-item[hidden], .axis-era[hidden] { display: grid !important; }
@@ -1611,7 +1672,7 @@
     </div>
     <div id="tabRow">
       <div class="wrap tab-row-inner">
-        <nav class="tabs" id="tabs" role="tablist" aria-label="资料八部分"></nav>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="资料九部分"></nav>
         <nav class="tabs" id="quizTabs" role="tablist" aria-label="自测三部分"></nav>
         <button type="button" id="rqOpenBtn" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>随机抽查</button>
       </div>
@@ -1629,6 +1690,7 @@
       <section class="view" id="view-2"></section>
       <section class="view" id="view-8"></section>
       <section class="view" id="view-9"></section>
+      <section class="view" id="view-10"></section>
       <section class="view" id="view-4"></section>
       <section class="view" id="view-7"></section>
       <section class="view" id="view-5"></section>
@@ -2528,7 +2590,7 @@
               ]
       ];
 
-      var TAB_LABELS = ["时间线", "圣门弟子", "基本知识", "思考题", "家谱图", "其他资料", "考前答疑", "课件", "双历时间轴", "对比图谱"];
+      var TAB_LABELS = ["时间线", "圣门弟子", "基本知识", "思考题", "家谱图", "其他资料", "考前答疑", "课件", "双历时间轴", "对比图谱", "条文清单"];
       var STAR = function (s) {
         return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">' +
           '<rect x="9" y="9" width="22" height="22"/>' +
@@ -4581,6 +4643,50 @@
                 ["关键转折", "酷暑、路远、枣子成熟，奥斯曼等大额捐输，称艰难军；伪信者找借口滞留，三位诚实者坦承。"],
                 ["经文", "9章《讨白章》多节，9:118记三位滞留者获赦。"]],
               end: "敌军未迎战，驻留约二十日，与边境诸部订约而还。没打成的一仗，把人心照得最清楚。" }
+          ]},
+        { t: "两次迁徙阿比西尼亚", s: "为圣第5–6年 · 渡海避难", id: "cmp-abyssinia",
+          note: "先知ﷺ指点受迫害的信士去阿比西尼亚：那里有位不亏待人的基督教国王纳嘉希。人数传述有出入，这里都写约数。",
+          branches: [
+            { n: "第一次", s: "小队先行 · 误传而返", rows: [
+                ["时间", "约615年，为圣第5年，秘密渡过红海。"],
+                ["人数与构成", "约15人（11男4女，数字传述不一），奥斯曼与妻子鲁盖娅在内。"],
+                ["起因", "公开宣教后麦加迫害升级，无部落靠山者首当其冲，先知ﷺ许可他们先避出去。"]],
+              end: "在阿比西尼亚安稳住了约三个月，误传麦加人已经全部归信，便动身返回；到麦加附近才知道迫害依旧，多数人靠人庇护才进得了城。" },
+            { n: "第二次", s: "贾法尔带队 · 长期居留", rows: [
+                ["时间", "约616年，为圣第6年，第一次的人返回后不久。"],
+                ["人数与构成", "规模大得多，约83男18女（传述不一，约百人），贾法尔·本·艾比·塔利布带队。"],
+                ["起因", "返回者遭的迫害更甚，先知ﷺ再次许可迁徙，这次古莱什派阿慕尔·本·阿斯等人携礼物追到阿比西尼亚索要遣返。"]],
+              end: "贾法尔向纳嘉希陈词并诵读19章《麦尔彦章》，纳嘉希拒绝遣返、退回古莱什的礼物。迁士长期居留，陆续有人回麦地那，贾法尔一行到伊历7年海白尔时才归来。" }
+          ]},
+        { t: "两次阿格白盟约", s: "621–622年 · 麦加郊外阿格白", id: "cmp-aqaba",
+          note: "朝觐季里和叶斯里布（麦地那）人连着两年夜里立约。记住这条线：第一次是道德承诺，第二次才加上军事保护。",
+          branches: [
+            { n: "第一次", s: "六项道德承诺", rows: [
+                ["时间", "621年朝觐季，前一年先有六人动心。"],
+                ["人数", "12人，海兹赖吉10人、奥斯2人。"],
+                ["内容", "六项：不以物配主、不偷盗、不奸淫、不杀子女、不诽谤、在善行上不违抗先知ﷺ，与60:12的妇女六项效忠同式。"],
+                ["性质与意义", "纯宗教与道德的盟约，不涉及作战；它先把麦地那的大门打开。"]],
+              end: "先知ﷺ派穆斯阿布·本·欧迈尔随他们回去宣教一年，赛尔德·本·穆阿兹等首领归信，麦地那几乎家家都有穆斯林。" },
+            { n: "第二次", s: "战争盟约", rows: [
+                ["时间", "622年6月朝觐季的夜里，迁徙前约两三个月。"],
+                ["人数", "75人（73男2女）；先知ﷺ叔父阿巴斯在场，先提醒他们接纳先知ﷺ意味着与阿拉伯人对抗。"],
+                ["内容", "顺逆境听从服从、宽裕拮据都施舍、劝善戒恶、说真话不怕责备，并承诺像保护自家妻儿一样保护先知ﷺ；先知ﷺ承诺与他们同在，回报是乐园。"],
+                ["性质与意义", "多了军事保护这一条，所以叫战争盟约；当夜推选12名负责人（海兹赖吉9人、奥斯3人）。"]],
+              end: "盟约一成，迁徙有了落脚点和保卫者：信士分批北上，先知ﷺ随后迁徙麦地那建国。易混点是第一次参加者12人、第二次负责人12名。" }
+          ]},
+        { t: "两次赴麦加行副朝", s: "伊历6–7年 · 受阻与补行", id: "cmp-umrah",
+          note: "两次都是副朝，不是正朝——先知ﷺ一生正朝只有伊历10年辞朝那一次。第一次没进成麦加，第二次是按和约补行的。",
+          branches: [
+            { n: "第一次 · 侯代比亚", s: "被阻城外 · 订约而还", rows: [
+                ["时间", "伊历6年祖勒盖尔德月，公元628年3月。"],
+                ["人数", "约1400余人，着戒衣、携献牲骆驼，只带随身佩剑，明示为副朝而来。"],
+                ["经过", "古莱什把队伍阻在麦加近郊的侯代比亚；使者奥斯曼久未归、传言被杀，众人先在树下宣誓不退（48:18），随后谈判订下侯代比亚和约四条：停战十年，当年返回、次年入城三日。"]],
+              end: "未入麦加，先知ﷺ带头宰牲剃头，全军解除戒衣返回。条款表面不利，48章却称它为明显的胜利：和平的两年里归信者大增。" },
+            { n: "第二次 · 补行副朝", s: "欧姆拉·盖达 · 守约三日", rows: [
+                ["时间", "伊历7年祖勒盖尔德月，公元629年3月，正好一年后。"],
+                ["人数", "约2000人，上一年受阻的人基本都在。"],
+                ["经过", "按和约入麦加，古莱什全城退避到周边山上观望；穆斯林环游天房、索法与麦尔卧之间奔走、宰牲剃发，完成副朝。"]],
+              end: "在城中停留三日，期限一到便守约离开，一日不多留，先知ﷺ与梅蒙娜的婚事也在离城之后才办。守约本身就是最好的宣教，哈立德等人不久便归信了。" }
           ]}
       ];
       document.getElementById("view-9").innerHTML =
@@ -4619,6 +4725,77 @@
       cmpLayout();
       window.addEventListener("resize", cmpLayout);
 
+
+      /* ---------- 条文清单 ----------
+         只收 young 问过的五项，按时间排：两次阿格白、麦地那宪章、
+         侯代比亚四条、辞朝演说。条文逐条编号，方便整套背。 */
+      var CLAUSES = [
+        { t: "第一次阿格白六项", d: "621年朝觐季 · 麦加郊外阿格白", id: "cl-aqaba1",
+          ctx: "叶斯里布**12人**（海兹赖吉10人、奥斯2人）与先知ﷺ立约，六项全是道德承诺，不涉及作战。",
+          items: [
+            "不以物配主",
+            "不偷盗",
+            "不奸淫",
+            "不杀子女",
+            "不诽谤——不把他人之子冒充丈夫之子",
+            "在善行上不违抗先知ﷺ"],
+          key: "与60:12的妇女六项效忠相同。其后先知ﷺ派**穆斯阿布·本·欧迈尔**赴麦地那宣教一年，铺好第二次盟约的路。" },
+        { t: "第二次阿格白盟约", d: "622年6月朝觐季 · 阿格白夜盟", id: "cl-aqaba2",
+          ctx: "叶斯里布**75人（73男2女）**夜里在阿格白与先知ﷺ立约。叔父阿巴斯在场，先提醒他们：接纳先知ﷺ就意味着与阿拉伯人对抗，想清楚再盟。他们承诺：",
+          items: [
+            "无论顺境逆境，听从服从",
+            "无论宽裕拮据，施舍花费",
+            "劝善戒恶",
+            "说真话，不怕任何人的责备",
+            "先知ﷺ到了麦地那后，**像保护自己妻儿一样保护他**"],
+          key: "先知ﷺ承诺与他们同在、不离弃他们，回报是乐园；之后推选**12名负责人**（9名海兹赖吉、3名奥斯）。比第一次多了军事保护，所以叫**战争盟约**，是迁徙建国的直接前奏。" },
+        { t: "麦地那宪章", d: "伊历1年 · 公元622年", id: "cl-medina",
+          ctx: "迁徙之后立的成文契约，把迁士、辅士和签约的犹太部落拴成一个政治共同体。",
+          items: [
+            "迁士、辅士与签约各方构成**一个共同体（乌玛）**",
+            "各部落保留内部的血金、赎俘责任，信士共同扶助贫困者",
+            "**共同防御麦地那**，和平与战争共同决定，不得单独媾和",
+            "犹太部落**保持宗教自由**，与穆斯林同为共同体成员，互不侵害、共同抗敌",
+            "争端提交真主与先知ﷺ裁决；麦地那为禁地；不得庇护古莱什及其同盟者"],
+          key: "答题抓住两头：一头是**成文契约立国**，另一头是宗教自由与共同防卫——日后三个犹太部落的冲突都起于具体违约，不是信仰本身。" },
+        { t: "侯代比亚和约四条", d: "伊历6年祖勒盖尔德月 · 公元628年3月", id: "cl-hudaybiyyah",
+          ctx: "约1400余人着戒衣赴麦加行副朝，被古莱什阻在侯代比亚；树下誓约之后谈判订约，四条是：",
+          items: [
+            "**停战十年**，互不侵犯",
+            "当年返回麦地那，**次年入麦加行副朝、停留三日**，只带入鞘之剑",
+            "古莱什人未经监护人许可来投须遣返；穆斯林去投古莱什不遣返",
+            "各部落可**自由与任一方结盟**"],
+          key: "第三条表面最吃亏，48章却称这份和约为**明显的胜利**（48:1）：十年停战换来宣教与建国的空间，伊历7年补行副朝正是履约。" },
+        { t: "辞朝演说", d: "伊历10年祖勒希哲月9日 · 阿拉法特", id: "cl-farewell",
+          ctx: "先知ﷺ一生唯一一次正朝中，在阿拉法特向十余万朝觐者作的告别演说，要点是：",
+          items: [
+            "生命、财产、名誉**神圣不可侵犯**，如此日、此月、此地之神圣",
+            "**废除蒙昧时代的血债与利息**，先从先知ﷺ自家开始",
+            "善待妇女：夫妻互有权利义务，以善待相处",
+            "穆斯林皆兄弟，未经许可不得取兄弟的财物",
+            "人人源于阿丹，**阿拉伯人不优于非阿拉伯人**，优越只在敬畏",
+            "信托物须归还；坚持《古兰经》与圣行，永不迷误"],
+          key: "5:3「今天，我已为你们完成你们的宗教」也降示在阿拉法特这一天，演说与经文常放在一起考。" }
+      ];
+      document.getElementById("view-10").innerHTML =
+        '<div class="view-head"><h2>条文清单</h2>' +
+        '<span class="stat">' + CLAUSES.length + " 项 · " +
+        CLAUSES.reduce(function (a, c) { return a + c.items.length; }, 0) + " 条</span></div>" +
+        '<div class="clause-wrap">' + CLAUSES.map(function (c, i) {
+          return '<div class="card clause-card" id="' + c.id + '">' +
+            '<div class="cl-head"><span class="no">' + pad(i + 1, 2) + '</span>' +
+            '<div class="cl-titles"><div class="cl-title">' + esc(c.t) + "</div>" +
+            '<div class="cl-date">' + esc(c.d) + "</div></div>" +
+            '<span class="cl-count">' + c.items.length + " 条</span></div>" +
+            '<p class="cl-ctx">' + richBold(c.ctx) + "</p>" +
+            '<ol class="clause-list">' + c.items.map(function (x) {
+              return "<li>" + richBold(x) + "</li>";
+            }).join("") + "</ol>" +
+            (c.key ? '<div class="cl-key"><div class="cb-k">考点</div><div class="cb-v">' +
+              richBold(c.key) + "</div></div>" : "") +
+            "</div>";
+        }).join("") + "</div>";
+
       /* ---------- 页签 ---------- */
       var current = 0;
       /* 资料 / 自测两区，搜索框共用一个，各查各的、互不串 */
@@ -4635,6 +4812,8 @@
         '<span class="t">' + TAB_LABELS[8] + '</span><span class="c">' + AXIS_TOTAL + " 条</span></button>" +
         '<button type="button" class="tab" role="tab" data-tab="9" aria-selected="false">' +
         '<span class="t">' + TAB_LABELS[9] + '</span><span class="c">' + COMPARE.length + " 组</span></button>" +
+        '<button type="button" class="tab" role="tab" data-tab="10" aria-selected="false">' +
+        '<span class="t">' + TAB_LABELS[10] + '</span><span class="c">' + CLAUSES.length + " 项</span></button>" +
         '<button type="button" class="tab" role="tab" data-tab="4" aria-selected="false">' +
         '<span class="t">' + TAB_LABELS[4] + '</span><span class="c">' + FAM_COUNT + " 人</span></button>" +
         '<button type="button" class="tab" role="tab" data-tab="7" aria-selected="false">' +
@@ -4835,6 +5014,30 @@
                 '<span class="hit-detail">' + highlight(h.b.end.replace(/\*\*/g, ""), q) + "</span></span></li>";
             }).join("") + "</ol></div>";
         });
+        /* 条文清单也一起查，点结果跳到那一项 */
+        var clHits = [];
+        CLAUSES.forEach(function (c, i) {
+          var lines = [c.ctx].concat(c.items).concat(c.key ? [c.key] : [])
+            .map(function (x) { return x.replace(/\*\*/g, ""); });
+          var matched = lines.filter(function (l) { return hitNeedle(l, needles); });
+          if (hitNeedle(c.t + c.d, needles) || matched.length) {
+            clHits.push({ c: c, i: i, lines: matched.slice(0, 3) });
+          }
+        });
+        if (clHits.length) {
+          totalHits += clHits.length;
+          html += '<div class="res-group"><div class="rg-head"><span class="sec">条文清单</span></div>' +
+            '<ol class="card res-items">' + clHits.map(function (h) {
+              return '<li><span class="no fam-no">' + (h.i + 1) + '</span><span class="txt">' +
+                '<button type="button" class="fam-hit" data-goto-tab="10" data-goto-id="' + h.c.id + '">' +
+                highlight(h.c.t, q) + "</button>" +
+                ' <span class="ann">' + highlight(h.c.d, q) + "</span>" +
+                h.lines.map(function (l) {
+                  return '<span class="hit-detail">' + highlight(l, q) + "</span>";
+                }).join("") +
+                "</span></li>";
+            }).join("") + "</ol></div>";
+        }
         /* 信仰及礼拜问答 */
         var bhByGrp = {}, bhGrpOrder = [];
         BH_SEARCH.forEach(function (it) {
@@ -5289,7 +5492,8 @@
       /* ---------- 随机抽查（照「背单词」抽查卡的形式） ----------
          自测页签旁的「随机抽查」弹出抽查卡：先选范围，点一下才出第一题，
          答案藏着，显示后点下一题接着抽，同一题不会连着出两次。
-         题池就是自测区已有的填空、思考题、考前答疑，文字与各栏里一字不差。 */
+         题池就是自测区已有的填空、思考题、考前答疑，再加「其他资料」里《穆斯林必会》的
+         110 道问答；文字与各栏里一字不差，必会的问与答直接取 BIHUI 原数据，不改字、不缩写。 */
       var RQ_POOL = [];
       QUIZ.forEach(function (sec) {
         var p = sec.title.split(" · ");
@@ -5323,6 +5527,23 @@
             answer: '<p class="rq-ans-label">答题要点</p><ul class="pts">' +
               q[3].map(function (x) { return "<li>" + richBold(x) + "</li>"; }).join("") + "</ul>" +
               '<p class="kq-ref"><b>出处</b>　' + rich(q[4]) + "</p>"
+          });
+        });
+      });
+      /* 必会问答 110 道原封不动进题池：问题用原问句，答案用原答文，
+         含阿拉伯语原文和多段长答，都走问答栏同一个 bhSegHtml。
+         上面的小字带上所在章节，像「缘故是什么？」这种单看问句不知道问哪一桩的，
+         靠章节就能对上，不用去动问句本身。前言和结尾劝言不是题，不进来。 */
+      BIHUI.sections.forEach(function (sec) {
+        var chap = "";
+        sec.blocks.forEach(function (b) {
+          if (b[0] === "h") { chap = b[2]; return; }
+          if (b[0] !== "q") return;
+          RQ_POOL.push({
+            id: "bh-" + b[1], scopes: ["all", "bh"],
+            meta: "必会问答 · " + sec.title + (chap ? " · " + chap : "") + " · 第 " + b[1] + " 问",
+            prompt: rich(b[2]),
+            answer: '<div class="qa-ans">' + b[3].map(bhSegHtml).join("") + "</div>"
           });
         });
       });
@@ -5373,7 +5594,8 @@
       }
       (function rqBuildScopes() {
         var scopes = [["all", "全部"], ["fill", "填空"], ["事件", "事件"], ["人物", "人物"],
-                      ["基本知识", "基本知识"], ["think", "思考题"], ["kq", "考前答疑"]];
+                      ["基本知识", "基本知识"], ["think", "思考题"], ["kq", "考前答疑"],
+                      ["bh", "必会问答"]];
         document.getElementById("rqScopes").innerHTML = scopes.map(function (c) {
           var n = RQ_POOL.filter(function (it) { return it.scopes.indexOf(c[0]) >= 0; }).length;
           return '<button type="button" class="rq-chip" data-scope="' + c[0] +
