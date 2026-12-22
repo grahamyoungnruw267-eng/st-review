@@ -5805,7 +5805,8 @@
          干扰项只从同一组里抽，免得同名异人、跨组重复把题出歧义。
          标注本身不够区分的条目（同组两人标注相近、或原条目没有标注），
          在下面逐条换成展开内容里更具体的说法。
-         闯关：按组分 11 关（亲属 20 条拆上下两关），答对八成过关解锁下一关，
+         闯关：102 条全部随机分入 10 关（前 8 关各 10 题、最后 2 关各 11 题），
+         每次进入关卡图重新洗牌刷新；答对八成过关解锁下一关，
          答错的题在本关末尾再出现一次（复活，选项重新洗牌），复活答对也计入过关；
          星级按首答算，全对三星、错一题两星、过关一星。
          普通练习：102 条洗牌随机出题，一轮不重复，即时判分看解析，
@@ -5843,7 +5844,6 @@
       (function gmBuild() {
         var sec = DATA.sections[1], no = 0;
         sec.groups.forEach(function (g, gi) {
-          var levelItems = [];
           g.items.forEach(function (it) {
             var m = it.match(/^(.+?)（(.+)）$/);
             var item = {
@@ -5855,17 +5855,8 @@
               detail: PEOPLE_DETAIL[no] || ""
             };
             GM_ITEMS.push(item);
-            levelItems.push(item);
             no += 1;
           });
-          var main = splitTitle(g.title).main, sub = splitTitle(g.title).sub;
-          if (levelItems.length > 14) {
-            var half = Math.ceil(levelItems.length / 2);
-            GM_LEVELS.push({ title: main + "（上）", sub: sub, items: levelItems.slice(0, half) });
-            GM_LEVELS.push({ title: main + "（下）", sub: sub, items: levelItems.slice(half) });
-          } else {
-            GM_LEVELS.push({ title: main, sub: sub, items: levelItems });
-          }
         });
       })();
       function gmShuffle(a) {
@@ -5876,6 +5867,22 @@
         }
         return a;
       }
+      /* 102 条洗牌后全部分入 10 关：前 8 关 10 题、最后 2 关 11 题。
+         每次进入关卡图调用一次，题目重新随机刷新，不重不漏。 */
+      function gmDealLevels() {
+        var deck = gmShuffle(GM_ITEMS), pos = 0;
+        GM_LEVELS = [];
+        for (var i = 0; i < 10; i++) {
+          var n = i < 8 ? 10 : 11;
+          GM_LEVELS.push({
+            title: "第 " + (i + 1) + " 关",
+            sub: "随机出题",
+            items: deck.slice(pos, pos + n)
+          });
+          pos += n;
+        }
+      }
+      gmDealLevels();
       function gmPassNeed(n) { return n - Math.max(1, Math.floor(n * 0.2)); }
       function gmStarsHtml(n, size) {
         var out = '<span class="gm-stars" aria-label="' + n + ' 星">';
@@ -5924,7 +5931,7 @@
       function gmModesHtml() {
         return '<div class="gm-modes" role="tablist" aria-label="闯关或普通练习">' +
           '<button type="button" class="gm-mode" role="tab" data-gm="mode" data-mode="level" aria-selected="' +
-            (gmMode === "level") + '">闯关<span class="mc">11 关 · 过关解锁</span></button>' +
+            (gmMode === "level") + '">闯关<span class="mc">10 关 · 随机出题</span></button>' +
           '<button type="button" class="gm-mode" role="tab" data-gm="mode" data-mode="practice" aria-selected="' +
             (gmMode === "practice") + '">普通练习<span class="mc">102 条随机 · 随做随停</span></button>' +
           "</div>";
@@ -5935,7 +5942,8 @@
         var title, sub;
         if (gmMode === "level") {
           title = "圣门弟子闯关";
-          sub = "题面来自圣门弟子资料 <b>102 条</b>（含妻子、亲属两栏），按组分 <b>11 关</b>。" +
+          sub = "题面来自圣门弟子资料 <b>102 条</b>（含妻子、亲属两栏），全部随机分入 <b>10 关</b>：" +
+            "前 8 关各 10 题、最后 2 关各 11 题，每次进入重新洗牌。" +
             "每关答对八成过关、解锁下一关；答错的题会在本关末尾再来一次，答对算复活。" +
             (passed === GM_LEVELS.length ? " <b>全关通关。</b>" : "");
         } else {
@@ -5958,6 +5966,7 @@
           (n ? "" : " disabled") + '>错题重练<span class="nc">' + n + " 题</span></button>";
       }
       function gmRenderMap() {
+        gmDealLevels();
         var cards = GM_LEVELS.map(function (lv, i) {
           var unlocked = i === 0 || gmBest[i - 1].stars > 0;
           var passed = gmBest[i].stars > 0;
@@ -5978,7 +5987,7 @@
           gmHeroHtml() + gmModesHtml() +
           '<div class="gm-actions">' + gmWrongBtnHtml() + "</div>" +
           '<div class="gm-levels">' + cards + "</div>" +
-          '<p class="gm-note">进度只记在这次打开期间。想不按关卡顺序练，切到「普通练习」即可。</p>';
+          '<p class="gm-note">每次进入关卡图，102 题都会重新随机分关；星级与解锁进度只记在这次打开期间。想不按关卡顺序练，切到「普通练习」即可。</p>';
       }
       function gmRenderPracticeHome() {
         var p = gmPractice;
@@ -6043,7 +6052,7 @@
         var items, title;
         if (kind === "level") {
           items = GM_LEVELS[levelIdx].items;
-          title = "第 " + (levelIdx + 1) + " 关 · " + GM_LEVELS[levelIdx].title;
+          title = GM_LEVELS[levelIdx].title + " · 圣门弟子闯关";
         } else {
           items = Object.keys(gmWrong).map(function (k) { return gmWrong[k]; });
           title = "错题重练";
