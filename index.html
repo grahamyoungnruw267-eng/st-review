@@ -501,6 +501,16 @@
         box-shadow: 0 10px 24px -10px rgba(4, 36, 28, 0.55);
       }
       #toTop.on { display: flex; }
+      #feedbackBtn {
+        position: fixed; right: 16px; z-index: 60;
+        bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding: 9px 14px; border-radius: 999px; border: 0;
+        background: var(--solid); color: var(--solid-ink);
+        font-size: 13px; line-height: 1; text-decoration: none;
+        box-shadow: 0 10px 24px -10px rgba(4, 36, 28, 0.55);
+        opacity: .92;
+      }
+
 
       /* ---------- 先知家谱 ---------- */
       /* 资料区六个页签：窄屏排两排（三加三），标签最长四字，三列等宽 */
@@ -1410,7 +1420,7 @@
         * { transition: none !important; }
       }
       @media print {
-        #topChrome, #topSpacer, #topShow, #toTop, .tl-tools, .tl-nav, footer, .fam-tools, #famModal, .bh-nav, #kjViewer, .ar-audio { display: none !important; }
+        #topChrome, #topSpacer, #topShow, #toTop, #feedbackBtn, .tl-tools, .tl-nav, footer, .fam-tools, #famModal, .bh-nav, #kjViewer, .ar-audio { display: none !important; }
         .fam-vp { height: auto !important; overflow: visible; }
         .view { display: block !important; }
         #view-search { display: none !important; }
@@ -1831,6 +1841,7 @@
       </div>
     </div>
 
+    <a id="feedbackBtn" href="mailto:grahamyoungnruw267@gmail.com?subject=ST%E5%A4%8D%E4%B9%A0%E5%BB%BA%E8%AE%AE" aria-label="提建议 / 提问">提建议 / 提问</a>
     <button id="toTop" aria-label="回到顶部">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
