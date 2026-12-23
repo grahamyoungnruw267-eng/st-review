@@ -1880,7 +1880,259 @@
         .axis-item[hidden], .axis-era[hidden] { display: grid !important; }
         .axis-era[hidden] { display: block !important; }
       }
+
+      /* ---------- 划重点（本机保存） ---------- */
+      .mark-btn {
+        flex: none; width: 44px; height: 44px; padding: 0;
+        border: 0; border-radius: 50%; background: transparent;
+        color: var(--faint); display: flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mark-btn[hidden] { display: none; }
+      .mark-btn svg { display: block; }
+      .mark-btn svg path { fill: none; }
+      .mark-btn:hover { color: var(--gold); background: var(--gold-soft); }
+      .mark-btn:active { transform: scale(0.92); }
+      .mark-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+      .mark-btn.on { color: var(--gold); }
+      .mark-btn.on svg path { fill: currentColor; }
+      .mark-abs { position: absolute; top: 6px; right: 6px; z-index: 3; }
+      [data-mark-key].is-marked { box-shadow: inset 3px 0 0 var(--gold), var(--shadow); }
+      .card[data-mark-key].is-marked, .cmp-branch.is-marked {
+        background: color-mix(in srgb, var(--gold-soft) 42%, var(--surface));
+      }
+      .person.is-marked, .axis-item.is-marked, .cf-row.is-marked {
+        background: color-mix(in srgb, var(--gold-soft) 46%, transparent);
+        box-shadow: inset 3px 0 0 var(--gold);
+      }
+      .items li.is-marked { background: color-mix(in srgb, var(--gold-soft) 46%, transparent); }
+      .items li.is-marked .dot { background: var(--gold); }
+      .items li .mark-btn { align-self: flex-start; margin: -8px -6px -8px 0; }
+      .person .mark-btn, .cf-row .mark-btn { align-self: flex-start; margin: -8px -10px -8px 0; }
+      .person { position: relative; border-radius: 10px; }
+      .basic-card { position: relative; padding-right: 54px; }
+      .think-card { padding-right: 54px; }
+      .qa { position: relative; }
+      .qa .qa-head { padding-right: 58px; }
+      .axis-item .ax-main { padding-right: 46px; }
+      .axis-item .mark-abs { top: 2px; right: 0; }
+      .cmp-branch .cb-name, .cmp-branch .cb-sub { padding-right: 44px; }
+      .clause-card { position: relative; }
+      .clause-card .cl-head { padding-right: 44px; }
+      .clause-card .mark-abs { top: 10px; right: 10px; }
+      .mark-wrap { position: relative; display: flex; min-width: 0; }
+      .mark-wrap > .kj-card, .mark-wrap > .book-card { flex: 1; min-width: 0; padding-right: 56px; }
+      .mark-wrap.is-marked > .kj-card, .mark-wrap.is-marked > .book-card {
+        background: color-mix(in srgb, var(--gold-soft) 42%, var(--surface));
+        box-shadow: inset 3px 0 0 var(--gold), var(--shadow);
+      }
+      @media (min-width: 760px) { .mark-wrap > .book-card { padding-right: 18px; } }
+      .res-items li .mark-btn { align-self: flex-start; margin: -9px -12px -9px 0; }
+      .res-items li.is-marked { background: color-mix(in srgb, var(--gold-soft) 40%, transparent); }
+      body.marks-mode #tabRow { display: none; }
+      .mk-clear { margin-left: auto; }
+      .mk-clear.arm { color: #b3261e; border-color: #b3261e; }
+      @media (prefers-color-scheme: dark) { .mk-clear.arm { color: #f2b8b5; border-color: #f2b8b5; } }
+      .mk-sub {
+        font-family: var(--serif); font-weight: 700; font-size: 14.5px; color: var(--muted);
+        margin: 14px 2px 8px;
+      }
+      .mk-entry { margin-bottom: 10px; }
+      .mk-entry > .qa, .mk-entry > .clause-card, .mk-entry > .cmp-branch { margin-bottom: 0; }
+      .mk-ol { list-style: none; margin: 0; padding: 6px 14px 6px 4px; }
+      .mk-person-card { padding: 4px 20px; }
+      .mk-person-card .person { border-top: 0; }
+      .mk-axis { margin: 0; padding: 2px 8px 2px 14px; }
+      .mk-axis::before { display: none; }
+      .mk-toast {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 200; background: var(--solid); color: var(--solid-ink);
+        border-radius: 999px; padding: 10px 20px; font-size: 14px; font-weight: 700;
+        box-shadow: 0 12px 28px -10px rgba(4, 36, 28, 0.6); display: none;
+      }
+      .mk-toast.on { display: block; }
+      #rqMarkBtn { margin-left: auto; }
+      .rq-head .rq-close { margin-left: 2px; }
+
+      /* ---------- 易混人物 ---------- */
+      /* 资料区现在十个页签：窄屏排五乘二 */
+      @media (max-width: 820px) {
+        #tabs { grid-template-columns: repeat(5, 1fr); }
+      }
+      @media (max-width: 560px) {
+        #tabs .tab .t { font-size: 12.5px; }
+        .mode-btn { padding: 0 11px; }
+      }
+      .cf-wrap { max-width: 880px; margin: 0 auto; }
+      .cf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+      .cf-chip {
+        min-height: 38px; border: 1px solid var(--line); background: var(--surface);
+        color: var(--muted); border-radius: 999px; padding: 5px 14px;
+        font-family: var(--serif); font-weight: 700; font-size: 13.5px;
+      }
+      .cf-chip .nc { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--faint); margin-left: 5px; }
+      .cf-chip:hover { color: var(--accent); border-color: var(--accent); }
+      .cf-chip[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--solid-ink); }
+      .cf-chip[aria-pressed="true"] .nc { color: #d8c491; }
+      .cf-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .cf-count { color: var(--muted); font-size: 13.5px; margin: 10px 2px 14px; }
+      .cf-count b { color: var(--ink); }
+      .cf-group { padding: 18px 20px 8px; margin-bottom: 14px; scroll-margin-top: calc(var(--chrome-h, 150px) + 14px); }
+      .cf-group[hidden], .cf-row[hidden] { display: none; }
+      .cf-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 4px; }
+      .cf-head h3 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 19px; letter-spacing: 0.02em; }
+      .cf-head .cf-sub { color: var(--gold); font-size: 13px; font-weight: 700; }
+      .cf-head .gc { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+      .cf-row {
+        display: flex; gap: 10px; align-items: flex-start;
+        padding: 11px 0 11px 8px; border-top: 1px solid var(--line); border-radius: 10px;
+      }
+      .cf-main { flex: 1; min-width: 0; }
+      .cf-name-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+      .cf-name {
+        border: 0; background: transparent; padding: 2px 0; min-height: 32px;
+        font-family: var(--serif); font-weight: 900; font-size: 16.5px; line-height: 1.45;
+        color: var(--accent); text-align: left;
+      }
+      button.cf-name { text-decoration: underline; text-underline-offset: 3px;
+        text-decoration-color: color-mix(in srgb, var(--gold) 70%, transparent); }
+      button.cf-name:hover, button.cf-name:active { color: var(--gold); }
+      button.cf-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+      span.cf-name { color: var(--ink); }
+      .cf-tag {
+        font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--gold);
+        background: var(--gold-soft); border-radius: 999px; padding: 1px 10px; white-space: nowrap;
+      }
+      .cf-line { margin: 1px 0 0; font-size: 15px; line-height: 1.75; color: var(--ink); }
+      .cf-line b { color: var(--accent); font-weight: 700; }
+      .cf-flash { animation: bhFlash 1.6s ease; }
+      .person.flash, .items li.flash { background: var(--gold-soft); }
+      @media (max-width: 560px) {
+        .cf-group { padding: 16px 15px 6px; }
+        .cf-row { padding-left: 4px; }
+        .cf-name { font-size: 16px; }
+        .cf-line { font-size: 14.5px; }
+      }
+      @media print {
+        .mark-btn, #view-marks, .cf-chips, .cf-count { display: none !important; }
+      }
+
+      /* ---------- 放大键（全页字号四档，本机保存） ----------
+         整页用 zoom 等比缩放：字号、星标、页签一起变大并自动重排，
+         手机上不会横向溢出。放大键和回到顶部反向缩放，保持原大小
+         不跟着变大挡内容；回到顶部挪到放大键上方，两者不重叠。
+         页脚下多留一截，滚到底最后一行也能让开放大键。 */
+      :root { --fs: 1; --fs-inv: 1; }
+      body {
+        zoom: var(--fs);
+        padding-bottom: calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      #zoomCtl {
+        position: fixed; right: 14px; z-index: 60;
+        bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        zoom: var(--fs-inv);
+        display: flex; align-items: stretch; height: 46px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 10px 24px -10px rgba(4, 36, 28, 0.45);
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #zoomCtl button {
+        width: 46px; padding: 0; border: 0; background: transparent;
+        color: var(--ink); font-family: var(--serif); font-weight: 700;
+        display: flex; align-items: center; justify-content: center; gap: 1px;
+        line-height: 1;
+      }
+      #zoomOut { font-size: 15px; }
+      #zoomOut .za { font-size: 13px; }
+      #zoomIn { font-size: 17px; }
+      #zoomIn .za { font-size: 18px; }
+      #zoomCtl button:hover:not(:disabled), #zoomCtl button:active:not(:disabled) {
+        background: var(--gold-soft); color: var(--gold);
+      }
+      #zoomCtl button:disabled { opacity: 0.3; cursor: default; }
+      #zoomCtl button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+      #zoomPct {
+        min-width: 48px; padding: 0 2px;
+        display: flex; align-items: center; justify-content: center;
+        border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+        font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+        color: var(--muted); font-variant-numeric: tabular-nums;
+      }
+      html[data-zoom]:not([data-zoom="0"]) #zoomPct { color: var(--gold); }
+      /* 回到顶部让开放大键：叠在它上方，大小也不随字号变 */
+      #toTop {
+        right: 14px;
+        bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        zoom: var(--fs-inv);
+      }
+      /* 放大后版面变窄（150% 时手机只剩约 260px 宽），媒体查询
+         仍按原宽度走，顶部栏得自己适配：130%/150% 且窄屏时，
+         搜索框换到第二行整行，页签标签允许换行并略收字号，
+         免得标签互相重叠、搜索框被挤出屏幕（横向溢出还会把
+         悬浮键顶偏）。双历时间轴的日期列也跟着收窄，
+         给正文多留一点宽度。 */
+      @media (max-width: 560px) {
+        html[data-zoom="2"] #bar .bar-inner,
+        html[data-zoom="3"] #bar .bar-inner { grid-template-columns: 1fr; }
+        html[data-zoom="2"] #bar .mode,
+        html[data-zoom="3"] #bar .mode { grid-column: 1; grid-row: 1; justify-self: start; }
+        html[data-zoom="2"] #bar .search,
+        html[data-zoom="3"] #bar .search { grid-column: 1; grid-row: 2; }
+        html[data-zoom="2"] body.top-float #bar .bar-inner,
+        html[data-zoom="3"] body.top-float #bar .bar-inner { grid-template-columns: 1fr auto; }
+        html[data-zoom="2"] body.top-float #topHide,
+        html[data-zoom="3"] body.top-float #topHide { grid-column: 2; grid-row: 1; }
+        html[data-zoom="2"] body.top-float #bar .search,
+        html[data-zoom="3"] body.top-float #bar .search { grid-column: 1 / -1; }
+        html[data-zoom="2"] .tabs .tab .t,
+        html[data-zoom="3"] .tabs .tab .t { white-space: normal; line-height: 1.2; text-align: center; }
+        html[data-zoom="2"] #tabs .tab .t,
+        html[data-zoom="2"] #quizTabs .tab .t { font-size: 11.5px; }
+        html[data-zoom="3"] #tabs .tab .t,
+        html[data-zoom="3"] #quizTabs .tab .t { font-size: 11px; }
+      }
+      @media (max-width: 640px) {
+        html[data-zoom="2"] .axis-list { --ax-date: 94px; }
+        html[data-zoom="3"] .axis-list { --ax-date: 82px; }
+      }
+      /* 课件阅读器底部一排控制放大后太宽，换行居中免得右侧被裁 */
+      @media (max-width: 560px) {
+        html[data-zoom="2"] .kj-controls,
+        html[data-zoom="3"] .kj-controls {
+          flex-wrap: wrap; justify-content: center; row-gap: 2px;
+        }
+      }
+      /* 提示条放大后别超出屏幕 */
+      .mk-toast { max-width: calc((100vw - 32px) * var(--fs-inv)); text-align: center; }
+      /* 全屏层的高用 dvh 写死，放大后会跟着变长、把底部控制顶出
+         屏幕，按档位折算回来（100% 时与原值相同） */
+      #kjViewer, .fam-stage.fam-pseudo { height: calc(100dvh * var(--fs-inv)); }
+      .rq-sheet { max-height: calc(92dvh * var(--fs-inv)); }
+      .fam-sheet { max-height: calc((100dvh - 48px) * var(--fs-inv)); }
+      @media (max-width: 600px) {
+        .fam-sheet { max-height: calc((100dvh - 56px) * var(--fs-inv)); }
+      }
+      @media print {
+        #zoomCtl { display: none !important; }
+        body { zoom: 1; }
+      }
     </style>
+    <script>
+      /* 放大键档位在正文画出来之前先套上，刷新重开不闪一下 */
+      try {
+        var fsSavedIdx = parseInt(window.localStorage.getItem("st-review-font-scale-v1"), 10);
+        var fsLevelsEarly = [1, 1.15, 1.3, 1.5];
+        if (fsSavedIdx > 0 && fsSavedIdx < fsLevelsEarly.length) {
+          document.documentElement.style.setProperty("--fs", String(fsLevelsEarly[fsSavedIdx]));
+          document.documentElement.style.setProperty("--fs-inv", String(1 / fsLevelsEarly[fsSavedIdx]));
+          document.documentElement.dataset.zoom = String(fsSavedIdx);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <header>
@@ -1903,6 +2155,7 @@
         <div class="mode" id="modeSwitch" role="tablist" aria-label="资料或自测">
           <button type="button" class="mode-btn" role="tab" data-mode="data" aria-selected="true">资料</button>
           <button type="button" class="mode-btn" role="tab" data-mode="quiz" aria-selected="false">自测<span class="mc">242</span></button>
+          <button type="button" class="mode-btn" role="tab" data-mode="marks" aria-selected="false">重点<span class="mc" id="marksCount">0</span></button>
         </div>
         <div class="search" id="searchBox">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -1939,7 +2192,9 @@
       <section class="view" id="view-4"></section>
       <section class="view" id="view-7"></section>
       <section class="view" id="view-5"></section>
+      <section class="view" id="view-11"></section>
       <section class="view" id="view-search"></section>
+      <section class="view" id="view-marks"></section>
       <section class="view" id="view-quiz"></section>
     </main>
 
@@ -2007,6 +2262,7 @@
       <div class="rq-sheet" id="rqSheet" role="dialog" aria-modal="true" aria-label="随机抽查">
         <div class="rq-head">
           <div class="rq-title"><span class="star" id="rqStar"></span>随机抽查</div>
+          <button type="button" class="mark-btn" id="rqMarkBtn" aria-pressed="false" aria-label="标记为重点" hidden></button>
           <button type="button" class="rq-close" id="rqClose" aria-label="关闭随机抽查">✕</button>
         </div>
         <div class="rq-label">范围</div>
@@ -2038,6 +2294,12 @@
     <button id="toTop" aria-label="回到顶部">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
+
+    <div id="zoomCtl" role="group" aria-label="字号大小">
+      <button type="button" id="zoomOut" aria-label="缩小字号" title="缩小字号"><span class="za" aria-hidden="true">A</span><span aria-hidden="true">−</span></button>
+      <span id="zoomPct" aria-live="polite">100%</span>
+      <button type="button" id="zoomIn" aria-label="放大字号" title="放大字号"><span class="za" aria-hidden="true">A</span><span aria-hidden="true">+</span></button>
+    </div>
 
 
     <script>
@@ -5208,7 +5470,9 @@
         '<span class="t">' + TAB_LABELS[7] + '</span><span class="c">' + LECTURES.length + " 份</span></button>" +
         /* 其他资料排在最后一栏（三本书 + 必会问答）；视图编号仍是 5，搜索定位等引用都不用改 */
         '<button type="button" class="tab" role="tab" data-tab="5" aria-selected="false">' +
-        '<span class="t">' + TAB_LABELS[5] + '</span><span class="c">' + BOOKS.length + " 本 · " + BH_TOTAL + " 道</span></button>";
+        '<span class="t">' + TAB_LABELS[5] + '</span><span class="c">' + BOOKS.length + " 本 · " + BH_TOTAL + " 道</span></button>" +
+        '<button type="button" class="tab" role="tab" data-tab="11" aria-selected="false">' +
+        '<span class="t">易混人物</span><span class="c" id="cfTabCount">对照</span></button>';
 
       function show(id) {
         document.querySelectorAll(".view").forEach(function (v) {
@@ -5279,7 +5543,8 @@
         ["都尔盖尔德", "祖勒盖尔德"], ["都尔黑哲", "祖勒希哲"], ["主马达", "朱马达"],
         ["莱麦丹", "赖麦丹"], ["拉马丹", "赖麦丹"], ["闪瓦勒", "闪瓦鲁"], ["泰瓦夫", "塔瓦夫"],
         ["萨法", "索法"], ["欧姆拉", "副朝"], ["回历", "伊历"], ["希吉拉历", "希吉来历"], ["天堂", "乐园"], ["艾布伯克尔", "艾布·伯克尔"],
-        ["宰娜卜", "栽娜卜"], ["朱韦里娅", "朱韦丽娅"], ["玛丽亚", "玛丽娅"], ["胡宰迈", "胡宰麦"]
+        ["宰娜卜", "栽娜卜"], ["朱韦里娅", "朱韦丽娅"], ["玛丽亚", "玛丽娅"], ["胡宰迈", "胡宰麦"],
+        ["宰德", "栽德"]
       ];
       function normalizeTerms(s) {
         TERM_ALIASES.forEach(function (a) { s = s.split(a[0]).join(a[1]); });
@@ -5350,12 +5615,13 @@
               (g.title ? '<span class="grp">' + titleHtml(g.title) + "</span>" : "") +
               "</div>" +
               '<ol class="card res-items">' + hits.map(function (h) {
-                return '<li><span class="no">' + pad(h.no, si === 0 ? 3 : 2) + "</span>" +
+                return '<li data-mark-loc="' + (si === 0 ? "tl:" : si === 1 ? "ppl:" : "basic:") + h.idx + '">' +
+                  '<span class="no">' + pad(h.no, si === 0 ? 3 : 2) + "</span>" +
                   '<span class="txt">' + highlight(h.it, q) + (si === 0 ? '<br>' + timeHtml(h.idx, q) : "") +
                   h.lines.map(function (l) {
                     return '<span class="hit-detail">' + highlight(l.replace(/\*\*/g, ""), q) + "</span>";
                   }).join("") +
-                  "</span></li>";
+                  "</span>" + mkStarHtml((si === 0 ? "tl:" : si === 1 ? "ppl:" : "basic:") + h.idx) + "</li>";
               }).join("") + "</ol></div>";
           });
         });
@@ -5381,11 +5647,12 @@
           totalHits += axHits.length;
           html += '<div class="res-group"><div class="rg-head"><span class="sec">双历时间轴</span></div>' +
             '<ol class="card res-items">' + axHits.map(function (x) {
-              return '<li><span class="no fam-no">' + esc(x.era) + '</span><span class="txt">' +
+              return '<li data-mark-loc="ax:' + x.id + '"><span class="no fam-no">' + esc(x.era) + '</span><span class="txt">' +
                 '<button type="button" class="fam-hit" data-goto-tab="8" data-goto-id="' + x.id + '">' +
                 highlight(x.it[4], q) + "</button>" +
                 ' <span class="ann">' + highlight((x.it[2] ? x.it[2] + " · " : "") + x.it[3], q) + "</span>" +
-                '<span class="hit-detail">' + highlight(x.it[5].replace(/\*\*/g, ""), q) + "</span></span></li>";
+                '<span class="hit-detail">' + highlight(x.it[5].replace(/\*\*/g, ""), q) + "</span></span>" +
+                mkStarHtml("ax:" + x.id) + "</li>";
             }).join("") + "</ol></div>";
         }
         COMPARE.forEach(function (g) {
@@ -5400,11 +5667,12 @@
           html += '<div class="res-group"><div class="rg-head"><span class="sec">对比图谱</span>' +
             '<span class="grp">' + esc(g.t) + "</span></div>" +
             '<ol class="card res-items">' + hits.map(function (h) {
-              return '<li><span class="no fam-no">' + (h.i + 1) + '</span><span class="txt">' +
+              return '<li data-mark-loc="cmp:' + g.id + "-" + h.i + '"><span class="no fam-no">' + (h.i + 1) + '</span><span class="txt">' +
                 '<button type="button" class="fam-hit" data-goto-tab="9" data-goto-id="' + g.id + "-" + h.i + '">' +
                 highlight(h.b.n, q) + "</button>" +
                 ' <span class="ann">' + highlight(h.b.s, q) + "</span>" +
-                '<span class="hit-detail">' + highlight(h.b.end.replace(/\*\*/g, ""), q) + "</span></span></li>";
+                '<span class="hit-detail">' + highlight(h.b.end.replace(/\*\*/g, ""), q) + "</span></span>" +
+                mkStarHtml("cmp:" + g.id + "-" + h.i) + "</li>";
             }).join("") + "</ol></div>";
         });
         /* 条文清单也一起查，点结果跳到那一项 */
@@ -5421,14 +5689,14 @@
           totalHits += clHits.length;
           html += '<div class="res-group"><div class="rg-head"><span class="sec">条文清单</span></div>' +
             '<ol class="card res-items">' + clHits.map(function (h) {
-              return '<li><span class="no fam-no">' + (h.i + 1) + '</span><span class="txt">' +
+              return '<li data-mark-loc="cl:' + h.c.id + '"><span class="no fam-no">' + (h.i + 1) + '</span><span class="txt">' +
                 '<button type="button" class="fam-hit" data-goto-tab="10" data-goto-id="' + h.c.id + '">' +
                 highlight(h.c.t, q) + "</button>" +
                 ' <span class="ann">' + highlight(h.c.d, q) + "</span>" +
                 h.lines.map(function (l) {
                   return '<span class="hit-detail">' + highlight(l, q) + "</span>";
                 }).join("") +
-                "</span></li>";
+                "</span>" + mkStarHtml("cl:" + h.c.id) + "</li>";
             }).join("") + "</ol></div>";
         }
         /* 信仰及礼拜问答 */
@@ -5445,14 +5713,14 @@
           html += '<div class="res-group"><div class="rg-head"><span class="sec">必会问答</span>' +
             '<span class="grp">' + esc(grp) + "</span></div>" +
             '<ol class="card res-items">' + hits.map(function (h) {
-              return '<li><span class="no">' + (h.it.no || "") + '</span><span class="txt">' +
+              return '<li data-mark-loc="bh:' + h.it.id + '"><span class="no">' + (h.it.no || "") + '</span><span class="txt">' +
                 '<button type="button" class="bh-hit" data-bh-hit="' + h.it.id + '">' + highlight(h.it.title, q) + "</button>" +
                 h.lines.map(function (l) {
                   return l[0] === "ar"
                     ? '<span class="ar hit-ar" dir="rtl" lang="ar">' + highlight(l[1], q) + "</span>"
                     : '<span class="hit-detail">' + highlight(l[1], q) + "</span>";
                 }).join("") +
-                "</span></li>";
+                "</span>" + mkStarHtml("bh:" + h.it.id) + "</li>";
             }).join("") + "</ol></div>";
         });
         document.getElementById("view-search").innerHTML = totalHits
@@ -5480,11 +5748,16 @@
         if (window.scrollY > barTop()) window.scrollTo({ top: barTop() });
       }
       qEl.addEventListener("input", function () {
-        if (MODE === "quiz") quizSearch(qEl.value); else doSearch(qEl.value);
+        if (MODE === "quiz") quizSearch(qEl.value);
+        else if (MODE === "marks") { boxEl.classList.toggle("has-q", !!qEl.value); renderMarks(qEl.value); }
+        else if (current === 11 && qEl.value.trim()) { boxEl.classList.add("has-q"); filterConfuse(qEl.value); }
+        else doSearch(qEl.value);
       });
       document.getElementById("clearQ").addEventListener("click", function () {
         qEl.value = "";
-        if (MODE === "quiz") quizSearch(""); else doSearch("");
+        if (MODE === "quiz") quizSearch("");
+        else if (MODE === "marks") { boxEl.classList.remove("has-q"); renderMarks(""); }
+        else doSearch("");
         qEl.focus();
       });
 
@@ -6501,6 +6774,7 @@
         document.getElementById("rqCard").classList.add("is-waiting");
         document.getElementById("rqActions").hidden = true;
         document.getElementById("rqCount").textContent = "当前范围共 " + rqPool().length + " 道";
+        mkRqSync();
       }
       function rqRender(fresh) {
         if (!rqCurrent) return;
@@ -6515,6 +6789,7 @@
         rb.disabled = rqRevealed;
         document.getElementById("rqCount").textContent =
           "已抽查 " + rqDrawn + " 题 · 当前范围共 " + rqPool().length + " 道";
+        mkRqSync();
         if (fresh) {
           var q = document.getElementById("rqQuestion");
           q.classList.remove("rq-enter"); void q.offsetWidth; q.classList.add("rq-enter");
@@ -6593,16 +6868,18 @@
       /* ---------- 资料 / 自测切换 ----------
          两区的搜索词各记各的，切换回来还是刚才的样子；
          资料区的页签也停在原来那一栏 */
-      var modeQuery = { data: "", quiz: "" };
+      var modeQuery = { data: "", quiz: "", marks: "" };
       var modeHint = {
         data: ["搜索条目", qEl.placeholder],
-        quiz: ["搜索题面", "搜索题面，如：白德尔、玄石、渗渗泉"]
+        quiz: ["搜索题面", "搜索题面，如：白德尔、玄石、渗渗泉"],
+        marks: ["搜索重点", "搜索我的重点，如：白德尔、哈立德"]
       };
       function setMode(m) {
         if (m === MODE) return;
         modeQuery[MODE] = qEl.value;
         MODE = m;
         document.body.classList.toggle("quiz-mode", m === "quiz");
+        document.body.classList.toggle("marks-mode", m === "marks");
         document.querySelectorAll(".mode-btn").forEach(function (b) {
           b.setAttribute("aria-selected", String(b.dataset.mode === m));
         });
@@ -6610,7 +6887,10 @@
         qEl.placeholder = modeHint[m][1];
         qEl.value = modeQuery[m];
         boxEl.classList.toggle("has-q", !!qEl.value);
-        if (m === "quiz") {
+        if (m === "marks") {
+          show("view-marks");
+          renderMarks(qEl.value);
+        } else if (m === "quiz") {
           show("view-quiz");
           quizQ = qEl.value.trim();
           applyQuiz();
@@ -6634,6 +6914,778 @@
       toTop.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+
+      /* ---------- 易混人物 ----------
+         同名、近似名、父名相同、称号相近的人物并排对照，每人一行，
+         差异点加粗。译名与空间现有条目一致；点人名跳到圣门弟子或
+         时间线对应条目（goto 编码：p=圣门弟子序号，t=时间线序号，
+         a=双历时间轴序号，f=家谱图人名）。 */
+      var CONFUSE = [
+        { t: "阿卜杜拉", s: "同名最多 · 先看父名", rows: [
+          ["阿卜杜拉·本·阿卜杜勒·穆塔里布", "父亲", "先知ﷺ的**父亲**，娶阿米娜；赴沙姆经商归途在麦地那病逝，**先知ﷺ出生前**已不在人世。", "p62"],
+          ["阿卜杜拉·本·穆罕默德ﷺ", "儿子", "先知ﷺ与赫蒂彻的**儿子**，又称塔伊布、塔希尔，**幼年夭折**；《多福章》108 章与此有关。", "p73"],
+          ["阿卜杜拉·本·阿巴斯（伊本·阿巴斯）", "堂弟 · 经注", "阿巴斯之子、先知ﷺ**堂弟**，号「《古兰经》的诠释者」，传述圣训一千六百余条。", "p86"],
+          ["阿卜杜拉·本·欧麦尔（伊本·欧麦尔）", "欧麦尔之子", "**第二任哈里发欧麦尔之子**，以严格效仿先知ﷺ言行著称，传述圣训两千六百余条，内战中保持中立。", "p92"],
+          ["阿卜杜拉·本·麦斯欧德（伊本·麦斯欧德）", "诵经 · 法学", "早期信者，**首位在天房前公开诵经而被打**的人；后赴库法任教，是伊拉克法学传统的源头。", "p87"],
+          ["阿卜杜拉·本·祖拜尔", "祖拜尔之子", "祖拜尔与阿斯玛之子；后在**麦加称哈里发**，与伍麦叶王朝对抗。", "p46"],
+          ["阿卜杜拉·本·拉瓦哈", "诗人 · 穆尔塔", "辅士诗人，第二次阿格白十二名负责人之一；**穆尔塔第三任统帅**，接旗后殉难。", "p39"],
+          ["阿卜杜拉·本·贾赫什", "奈赫莱", "先知ﷺ姑表弟，**奈赫莱分队**领队，禁月袭击商队引发 2:217；吴侯德殉难，与哈姆扎合葬。", "a27"],
+          ["阿卜杜拉·本·朱拜尔", "弓箭手统领", "吴侯德 **50 名弓箭手**的统领，严令不离岗位；弓箭手违令下山后他与少数人留守殉难。", "t55"],
+          ["阿卜杜拉·本·乌拜叶", "伪信者首领", "麦地那**伪信者首领**，吴侯德中途带走 300 人，诽谤事件中散布流言；**不是**圣门弟子中的阿卜杜拉。", "t54"]
+        ]},
+        { t: "阿卜杜勒·穆塔里布一家", s: "祖父与他的儿女们", rows: [
+          ["阿卜杜勒·穆塔里布", "祖父", "本名谢巴，哈希姆家族首领，**重掘渗渗泉**、象军时与阿卜拉哈交涉；抚养先知ﷺ至八岁。", "p64"],
+          ["阿卜杜拉", "父亲", "祖父之子、先知ﷺ**父亲**，出生前病逝于麦地那。", "p62"],
+          ["艾布·塔利布", "伯父 · 保护者", "祖父之子，抚养并**保护先知ﷺ四十多年**，抵制三年同困山谷；约 619 年归真，通行传述中**未公开归信**。", "p65"],
+          ["哈姆扎·本·阿卜杜勒·穆塔里布", "叔父 · 殉道", "叔父兼乳兄弟，约 616 年归信；**吴侯德被瓦赫什投枪殉难**，号殉教者之首。", "p66"],
+          ["阿巴斯·本·阿卜杜勒·穆塔里布", "叔父 · 供水", "叔父，**掌天房供水**，光复麦加前归信；**阿巴斯王朝始祖**，伊本·阿巴斯之父。", "p67"],
+          ["艾布·拉哈卜", "叔父 · 反对者", "本名阿卜杜勒·乌扎，叔父中**坚决反对者**，《火焰章》111 章针对他与妻子乌姆·贾米勒。", "t25"],
+          ["索菲娅·宾特·阿卜杜勒·穆塔里布", "姑母", "先知ﷺ**姑母、祖拜尔之母**；不是妻子索菲娅·宾特·侯耶伊。", "p6"]
+        ]},
+        { t: "艾布·X", s: "「艾布」是别号 · 看后半", rows: [
+          ["艾布·伯克尔", "挚友 · 首任哈里发", "**首位成年男性信者**、迁徙同伴、阿伊莎之父；**首任哈里发**（632–634 年）。", "p1"],
+          ["艾布·塔利布", "伯父", "抚养保护先知ﷺ的**伯父**，阿里、贾法尔之父；未公开归信。", "p65"],
+          ["艾布·拉哈卜", "叔父 · 反对者", "**反对宣教的叔父**，《火焰章》111 章针对他。", "t25"],
+          ["艾布·苏富扬", "古莱什首领", "伍麦叶首领，吴侯德与壕沟**联军统帅**，光复麦加前夜归信；穆阿维叶、乌姆·哈比巴之父。", "p30"],
+          ["艾布·胡莱勒", "传述最多", "伊历 7 年归信、常随侍先知ﷺ，**传述圣训最多，五千余条**。", "p88"],
+          ["艾布·欧拜德·本·杰拉哈", "忠信者 · 统帅", "号**共同体的忠信者**，乐园十杰之一；征服沙姆统帅，伊历 18 年死于瘟疫。", "p10"],
+          ["艾布·安优布·安萨里", "辅士 · 暂住其家", "入麦地那后先知ﷺ**暂住他家约七个月**的辅士；高龄远征君士坦丁堡，伊历 52 年归真。", "p33"],
+          ["艾布·宰尔·吉法里", "清廉直言", "早期信者，公开宣示被打；奉命回部落宣教，以**清廉直言**著称。", "p20"],
+          ["艾布·贾赫勒", "反对者首领", "本名**阿慕尔·本·希沙姆**，麦加迫害穆斯林的主谋，**白德尔被杀**；不是叔父辈。", "t50"]
+        ]},
+        { t: "欧麦尔与欧迈尔", s: "一字之差", rows: [
+          ["欧麦尔·本·哈塔布", "第二任哈里发", "号法鲁格，约 616 年归信后穆斯林公开礼拜；**第二任哈里发**（634–644 年），创希吉来历法，644 年被刺。", "p2"],
+          ["欧麦尔·本·阿卜杜勒·阿齐兹", "伍麦叶哈里发", "**伍麦叶王朝后期**哈里发（伊历 99–101 年），称「欧麦尔二世」；**不在四大哈里发之列**，年代晚得多。", null],
+          ["穆斯阿布·本·欧迈尔", "宣教使者", "父名是**欧迈尔**不是欧麦尔；第一次阿格白后赴麦地那**宣教一年**，吴侯德掌旗殉道。", "p23"],
+          ["阿卜杜拉·本·欧麦尔", "欧麦尔之子", "第二任哈里发之子，以**效仿先知ﷺ言行**与传述圣训著称。", "p92"]
+        ]},
+        { t: "奥斯曼", s: "三位奥斯曼", rows: [
+          ["奥斯曼·本·阿凡", "第三任哈里发", "先后娶先知ﷺ两女，号**两光之主**；**第三任哈里发**，约 650 年**定本《古兰经》**，656 年被杀。", "p3"],
+          ["奥斯曼·本·麦兹欧尼", "早期信者", "**早期归信者**，曾迁徙阿比西尼亚，**伊历 2 年**在麦地那归真；不是哈里发奥斯曼。", null],
+          ["奥斯曼·本·泰勒哈", "天房钥匙", "阿卜杜·达尔后人，**掌天房钥匙**；光复麦加后先知ﷺ将钥匙归还其家族。", "t81"]
+        ]},
+        { t: "阿里一家", s: "兄弟姐妹与外孙", rows: [
+          ["阿里·本·艾比·塔利布", "堂弟 · 第四任哈里发", "**少年首信者**、堂弟兼女婿（娶法蒂玛）；迁徙之夜卧床，**第四任哈里发**，661 年被刺。", "p4"],
+          ["贾法尔·本·艾比·塔利布", "兄长 · 双翼者", "阿里的**兄长**，阿比西尼亚陈词诵《麦尔彦章》；**穆尔塔第二任统帅**，双臂被斩护旗殉难，号双翼者。", "p22"],
+          ["阿吉尔·本·艾比·塔利布", "长兄", "阿里、贾法尔的**兄长**，精通古莱什谱系；其子穆斯林·本·阿吉尔是卡尔巴拉事件的前奏。", "f阿吉尔"],
+          ["乌姆·哈妮", "姐姐", "艾布·塔利布之女、阿里的**姐姐**；光复麦加日庇护亲属获先知ﷺ确认。", "p50"],
+          ["哈桑·本·阿里", "长外孙", "阿里与法蒂玛**长子**；被拥立后 **661 年让位于穆阿维叶**，称和平的调停者。", "p78"],
+          ["侯赛因·本·阿里", "次外孙", "阿里与法蒂玛**次子**；伊历 61 年**卡尔巴拉殉道**，阿舒拉日由此而来。", "p79"]
+        ]},
+        { t: "宰德、赛尔德与赛义德", s: "宰德亦写作栽德 · 赛尔德 Saʿd ≠ 赛义德 Saʿīd", rows: [
+          ["宰德·本·哈里萨", "义子 · 穆尔塔首帅", "释奴、曾被收养为义子，《古兰经》中**唯一被点名的圣门弟子**（33:37）；**穆尔塔首任统帅**阵亡。", "p14"],
+          ["宰德·本·萨比特", "书记 · 汇集经文", "少年辅士、**启示书记**，主持汇集《古兰经》、奥斯曼定本委员会负责人，继承学权威。", "p36"],
+          ["伍赛迈·本·宰德", "青年统帅", "**宰德·本·哈里萨之子**，号钟爱者之子；伊历 11 年未满二十岁挂帅出征叙利亚。", "p29"],
+          ["赛尔德·本·穆阿兹", "奥斯首领", "**奥斯族首领**，经穆斯阿布宣教归信；壕沟负伤后**裁决古莱扎**，不久伤重归真。", "p31"],
+          ["穆阿兹·本·杰巴勒", "法学 · 赴也门", "青年辅士，**法学最精者**之一，伊历 9 年赴也门宣教任法官；名字与上一位**正好读反**。", "p35"],
+          ["赛尔德·本·欧巴德", "海兹赖吉首领", "**海兹赖吉族首领**，十二名负责人之一；赛基法集会原为推举他而召集。", "p32"],
+          ["赛尔德·本·艾比·宛嘎斯", "卡迪西亚统帅", "乐园十杰，善射，吴侯德护卫先知ﷺ**存活未殉道**；**卡迪西亚统帅**，636 年击败波斯主力。", "p8"],
+          ["赛义德·本·宰德", "欧麦尔妹夫", "**赛义德**（Saʿīd）与**赛尔德**（Saʿd）读音、字形都不同，别读混。乐园十杰之一、**欧麦尔的妹夫**，夫妻归信是欧麦尔归信的直接引线；父名宰德。", "p9"],
+          ["赛义德·本·穆赛伊布", "再传弟子", "**再传弟子**，麦地那七位法学家之首，圣训与教法权威；伊历 94 年归真。不是圣门弟子。", null],
+          ["赛义德·本·朱拜尔", "再传弟子", "**再传弟子**，伊本·阿巴斯的弟子、经注权威；伊历 95 年被哈贾吉·本·优素福杀害。不是圣门弟子。", null]
+        ]},
+        { t: "乐园十杰易混", s: "除四哈里发外", rows: [
+          ["泰勒哈·本·欧拜杜拉", "吴侯德护卫", "吴侯德护卫先知ﷺ身中数十创、手指被斩，**并未殉道**；伊历 36 年死于骆驼战役。", "p5"],
+          ["祖拜尔·本·阿瓦姆", "先知ﷺ门徒", "姑母索菲娅之子、表弟，号**先知ﷺ的门徒**；伊历 36 年骆驼战役后被杀。", "p6"],
+          ["阿卜杜拉赫曼·本·奥夫", "富商 · 协商会", "八位先行者之一，经商致富屡次大额捐输；主持六人协商会推举奥斯曼。名字是**阿卜杜拉赫曼**，不是阿卜杜拉。", "p7"],
+          ["艾布·欧拜德·本·杰拉哈", "忠信者", "号共同体的忠信者，吴侯德咬出先知ﷺ面颊铠甲环崩落门牙；征服沙姆统帅。", "p10"]
+        ]},
+        { t: "阿慕尔", s: "归信的与反对的", rows: [
+          ["阿慕尔·本·阿斯", "将领 · 征服埃及", "曾赴阿比西尼亚索返迁士，伊历 8 年与哈立德同日归信；后**征服埃及**、建福斯塔特。", "p28"],
+          ["阿慕尔·本·希沙姆（艾布·贾赫勒）", "反对者首领", "麦加迫害主谋，**白德尔被杀**；与归信的阿慕尔·本·阿斯是两个人。", "t50"],
+          ["米格达德·本·阿慕尔", "早期信者", "父名阿慕尔；白德尔战前发言「**与你并肩作战**」，简答常引。", "p19"],
+          ["苏海勒·本·阿慕尔", "侯代比亚谈判", "父名阿慕尔；侯代比亚代表古莱什**议和**，其子艾布·詹达尔逃来仍被交还。", "t69"],
+          ["阿慕尔·本·鲁海", "引入偶像", "传述中将偶像引入麦加天房一带的人，年代在**为圣前数百年**。", "t1"]
+        ]},
+        { t: "苏海勒、苏海卜与萨赫勒", s: "音近三人", rows: [
+          ["苏海勒·本·阿慕尔", "谈判代表", "侯代比亚古莱什**谈判代表**；不是建先知寺的孤儿苏海勒。", "t69"],
+          ["苏海卜·鲁米", "迁徙舍财", "在拜占庭长大故号鲁米；迁徙时**以全部财产换古莱什放行**。", "p18"],
+          ["萨赫勒", "孤儿", "与苏海勒同为两名孤儿，先知寺地原是他二人的晒枣场，**先知ﷺ坚持按价购买**。", "t44"]
+        ]},
+        { t: "乌姆·X", s: "妻子、女儿、照料者都有", rows: [
+          ["乌姆·赛莱麦", "妻子 · 献策", "前夫艾布·赛莱麦吴侯德伤重去世后嫁先知ﷺ；**侯代比亚献策**解剃头献牲僵局，传述圣训数百条。", "p56"],
+          ["乌姆·哈比巴·宾特·艾布·苏富扬", "妻子 · 拉姆拉", "本名**拉姆拉**，艾布·苏富扬之女；迁徙阿比西尼亚，前夫叛教而死后由纳嘉希主婚。", "p59"],
+          ["乌姆·艾曼", "照料者", "本名巴拉卡，照料先知ﷺ长大，阿米娜病逝后把六岁的他带回麦加；**不是妻子**，称「母亲之后的母亲」。", "p81"],
+          ["乌姆·库勒苏姆·宾特·穆罕默德ﷺ", "女儿", "先知ﷺ**女儿**，鲁盖娅去世后嫁奥斯曼，奥斯曼因此号两光之主；伊历 9 年归真。", "p71"],
+          ["乌姆·哈妮", "堂姐", "艾布·塔利布之女、阿里姐姐；光复麦加庇护亲属获确认。**不是妻子**。", "p50"],
+          ["乌迈麦", "姑母", "先知ﷺ**姑母**，栽娜卜·宾特·杰赫什之母；名字与「乌姆·X」相近，**不是乌姆开头**。", "p57"]
+        ]},
+        { t: "信士之母", s: "谁是谁 · 两位栽娜卜", rows: [
+          ["赫蒂彻·宾特·胡韦利德", "首任妻子", "先知ﷺ 25 岁时与 **40 岁**的她成婚，共同生活 25 年；**第一位信者**，约 619 年悲伤之年归真。", "p51"],
+          ["赛乌黛·宾特·宰姆阿", "第二位妻子", "赫蒂彻归真后在麦加娶她，照料家务与子女；早期信者，曾迁徙阿比西尼亚。", "p52"],
+          ["阿伊莎·宾特·艾布·伯克尔", "传述 · 法学", "**艾布·伯克尔之女**，妻子中唯一初婚者；诽谤事件获 24 章澄清，传述圣训**两千余条**。", "p53"],
+          ["哈芙赛·宾特·欧麦尔", "保管抄本", "**欧麦尔之女**，识字；艾布·伯克尔汇集的《古兰经》抄本由她**保管**，定本时取来为据。", "p54"],
+          ["栽娜卜·宾特·胡宰麦", "贫民之母", "号**贫民之母**，约伊历 3–4 年成婚，**数月后归真**；与赫蒂彻是仅有的两位先于先知ﷺ归真者。", "p55"],
+          ["栽娜卜·宾特·杰赫什", "33:37", "先知ﷺ姑表妹，先嫁义子宰德，离异后依 **33:37** 成婚，废除养子制度；伊历 20 年归真。", "p57"],
+          ["朱韦丽娅·宾特·哈里斯", "穆斯塔里格", "部落首领哈里斯之女，战败被俘赎身后成婚，族人俘虏因此获释；原名芭拉。", "p58"],
+          ["索菲娅·宾特·侯耶伊", "海白尔", "海白尔奈迪尔首领**侯耶伊之女**，海白尔后被释成婚；不是姑母索菲娅。", "p60"],
+          ["梅蒙娜·宾特·哈里斯", "最后一桩", "伊历 7 年补行副朝时成婚，是**最后一桩婚姻**；哈立德与伊本·阿巴斯的姨母。父名哈里斯与朱韦丽娅之父**不是同一人**。", "p61"],
+          ["玛丽娅", "不计入 11 位", "埃及科普特女子，生子易卜拉欣；是女奴／妾室，**不计入 11 位妻子**。", "p75"]
+        ]},
+        { t: "法蒂玛与女儿们", s: "三位法蒂玛", rows: [
+          ["法蒂玛·宾特·穆罕默德ﷺ", "幼女", "先知ﷺ**幼女**，嫁阿里，子哈桑、侯赛因；先知ﷺ归真后约六个月去世。", "p43"],
+          ["法蒂玛·宾特·艾赛德", "阿里之母", "**艾布·塔利布之妻、阿里之母**，早期归信并迁徙麦地那，伊历 4 年前后归真；不是先知ﷺ女儿。", null],
+          ["法蒂玛·宾特·哈塔布", "欧麦尔之妹", "**欧麦尔的妹妹**、赛义德·本·宰德之妻；夫妻归信引出欧麦尔归信。", "p9"],
+          ["宰娜白·宾特·穆罕默德ﷺ", "长女", "先知ﷺ**长女**，嫁艾布·阿斯·本·拉比尔；伊历 8 年归真。注意与妻子**栽娜卜**写法、身份都不同。", "p69"],
+          ["鲁盖娅·宾特·穆罕默德ﷺ", "女儿 · 奥斯曼妻", "先嫁艾布·拉哈卜之子被休，后嫁**奥斯曼**，随夫迁徙阿比西尼亚；白德尔期间病逝。", "p70"],
+          ["阿斯玛·宾特·艾布·伯克尔", "双腰带者", "艾布·伯克尔**长女**、阿伊莎的姐姐，祖拜尔之妻；迁徙送食号**双腰带者**，子阿卜杜拉·本·祖拜尔。", "p46"]
+        ]},
+        { t: "穆尔塔三统帅与哈立德", s: "顺序别记反", rows: [
+          ["宰德·本·哈里萨", "第一任", "出发前排定**第一任统帅**，第一个阵亡。", "p14"],
+          ["贾法尔·本·艾比·塔利布", "第二任", "**第二任统帅**，双臂被斩仍护旗殉难，号双翼者。", "p22"],
+          ["阿卜杜拉·本·拉瓦哈", "第三任", "**第三任统帅**，接旗后殉难，三统帅至此全部阵亡。", "p39"],
+          ["哈立德·本·瓦利德", "接指挥", "吴侯德曾率骑兵包抄，伊历 8 年归信；三统帅殉难后**接过指挥**保存军队，得号**安拉之剑**。他不是预先排定的统帅。", "p27"]
+        ]},
+        { t: "萨比特与诗人", s: "父名同为萨比特", rows: [
+          ["宰德·本·萨比特", "书记", "启示书记、汇集《古兰经》主持人；父名萨比特。", "p36"],
+          ["哈桑·本·萨比特", "诗人", "先知ﷺ的**诗人**，以诗回击古莱什宣传；不是外孙哈桑·本·阿里。", "p40"],
+          ["阿绥姆·本·萨比特", "拉吉阿", "拉吉阿分队统领，拒绝投降战死，号蜂群保护者；父名同为萨比特，**与前两位不是兄弟**。", "p101"],
+          ["阿卜杜拉·本·拉瓦哈", "诗人 · 统帅", "辅士诗人兼穆尔塔第三统帅；与哈桑同为诗人，**他殉难于穆尔塔**。", "p39"]
+        ]},
+        { t: "生母、乳母与照料者", s: "三位「母亲」", rows: [
+          ["阿米娜·宾特·瓦赫卜", "生母", "先知ﷺ**生母**，祖赫拉部落瓦赫卜之女；他六岁时病逝于艾布瓦。", "p63"],
+          ["哈丽麦", "乳母", "贝都因赛尔德部落**乳母**，幼年在乡间抚养他至约四五岁。", "t9"],
+          ["乌姆·艾曼", "照料者", "父亲家的女奴，**照料他长大**，阿米娜病逝后把他带回麦加；后嫁宰德生伍赛迈。", "p81"]
+        ]},
+        { t: "瓦拉格、瓦赫什与瓦赫卜", s: "音近三人", rows: [
+          ["瓦拉格·本·纳乌法勒", "赫蒂彻堂兄", "通晓经典的学者，首次启示后确认**纳穆斯**身份，预言先知ﷺ将被驱逐。", "t19"],
+          ["瓦赫什", "投枪者", "吴侯德**投枪杀哈姆扎**的人。", "t57"],
+          ["瓦赫卜", "外祖父", "阿米娜之父、先知ﷺ**外祖父**，祖赫拉部落人。", "p63"]
+        ]},
+        { t: "乌拜与欧拜", s: "诵经的与伪信者的父名", rows: [
+          ["乌拜·本·克尔布", "诵经最精", "**诵经最精者**、启示书记之一，第二次阿格白成员。", "p34"],
+          ["艾布·欧拜德·本·杰拉哈", "忠信者", "「欧拜德」在父名位置，号共同体的忠信者，征服沙姆统帅。", "p10"],
+          ["泰勒哈·本·欧拜杜拉", "乐园十杰", "父名**欧拜杜拉**，吴侯德护卫先知ﷺ存活未殉道。", "p5"],
+          ["阿卜杜拉·本·乌拜叶", "伪信者首领", "父名**乌拜叶**，伪信者首领；与诵经的乌拜·本·克尔布完全是两个人。", "t54"]
+        ]}
+      ];
+      var CF_TOTAL = CONFUSE.reduce(function (a, g) { return a + g.rows.length; }, 0);
+      var cfGroup = "all";
+      (function renderConfuse() {
+        var html = '<div class="cf-wrap"><div class="view-head"><h2>易混人物</h2>' +
+          '<span class="stat">' + CONFUSE.length + " 组 · " + CF_TOTAL + " 人次对照</span></div>" +
+          '<div class="cf-chips" role="group" aria-label="按组筛选">' +
+          '<button type="button" class="cf-chip" data-cf-group="all" aria-pressed="true">全部' +
+          '<span class="nc">' + CONFUSE.length + " 组</span></button>" +
+          CONFUSE.map(function (g, gi) {
+            return '<button type="button" class="cf-chip" data-cf-group="' + gi +
+              '" aria-pressed="false">' + esc(g.t) +
+              '<span class="nc">' + g.rows.length + "</span></button>";
+          }).join("") + "</div>" +
+          '<p class="cf-count" id="cfCount"></p>';
+        html += CONFUSE.map(function (g, gi) {
+          return '<div class="card cf-group" data-cf-gi="' + gi + '">' +
+            '<div class="cf-head"><h3>' + esc(g.t) + '</h3><span class="cf-sub">' + esc(g.s) +
+            '</span><span class="gc">' + g.rows.length + " 人</span></div>" +
+            g.rows.map(function (r) {
+              var name = r[3]
+                ? '<button type="button" class="cf-name" data-goto="' + esc(r[3]) + '">' + esc(r[0]) + "</button>"
+                : '<span class="cf-name">' + esc(r[0]) + "</span>";
+              return '<div class="cf-row"><div class="cf-main"><div class="cf-name-line">' + name +
+                '<span class="cf-tag">' + esc(r[1]) + '</span></div>' +
+                '<p class="cf-line">' + richBold(r[2]) + "</p></div></div>";
+            }).join("") + "</div>";
+        }).join("");
+        html += '<div class="res-empty" id="cfEmpty" hidden><span class="star">' + STAR(36) +
+          '</span><span id="cfEmptyTxt"></span></div></div>';
+        document.getElementById("view-11").innerHTML = html;
+        var tc = document.getElementById("cfTabCount");
+        if (tc) tc.textContent = CONFUSE.length + " 组";
+        document.querySelectorAll("[data-cf-group]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            cfGroup = b.dataset.cfGroup;
+            document.querySelectorAll("[data-cf-group]").forEach(function (o) {
+              o.setAttribute("aria-pressed", String(o === b));
+            });
+            filterConfuse();
+          });
+        });
+        filterConfuse();
+      })();
+      function filterConfuse() {
+        var q = qEl.value.trim();
+        var needles = q ? needlesFor(q) : null;
+        var shownRows = 0, shownGroups = 0;
+        document.querySelectorAll("#view-11 .cf-group").forEach(function (grp) {
+          var inGroup = cfGroup === "all" || grp.dataset.cfGi === cfGroup;
+          var shown = 0;
+          grp.querySelectorAll(".cf-row").forEach(function (row) {
+            var ok = inGroup && (!needles || hitNeedle(row.textContent, needles));
+            row.hidden = !ok;
+            if (ok) shown += 1;
+          });
+          grp.hidden = !shown;
+          if (shown) { shownGroups += 1; shownRows += shown; }
+        });
+        var countEl = document.getElementById("cfCount");
+        if (countEl) {
+          countEl.innerHTML = (q || cfGroup !== "all")
+            ? "共 <b>" + shownGroups + "</b> 组 · <b>" + shownRows + "</b> 人"
+            : "";
+        }
+        var empty = document.getElementById("cfEmpty");
+        if (empty) {
+          empty.hidden = !!shownRows;
+          document.getElementById("cfEmptyTxt").textContent =
+            q ? "没有找到「" + q + "」相关的易混人物" : "这一组暂时没有条目";
+        }
+      }
+      function mkEnsureData() {
+        if (MODE !== "data") { modeQuery.data = ""; setMode("data"); }
+        if (qEl.value) { qEl.value = ""; boxEl.classList.remove("has-q"); }
+      }
+      function mkFlash(el) {
+        if (!el) return;
+        requestAnimationFrame(function () {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+          setTimeout(function () { el.classList.remove("flash"); }, 1700);
+        });
+      }
+      function mkGoto(code) {
+        if (!code) return;
+        var kind = code.charAt(0), rest = code.slice(1);
+        if (kind === "f") { mkEnsureData(); famOpen(rest); return; }
+        mkEnsureData();
+        if (kind === "a") { gotoEntry(8, "ax-" + rest); return; }
+        if (kind === "p") {
+          goTab(1, true);
+          var el = document.querySelectorAll("#view-1 .person")[Number(rest) - 1];
+          if (el && el.classList.contains("foldable")) {
+            el.classList.remove("closed");
+            var h = el.querySelector(".row-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+          mkFlash(el);
+        } else if (kind === "t") {
+          goTab(0, true);
+          var li = document.querySelectorAll("#view-0 .items li")[Number(rest) - 1];
+          if (li) {
+            var period = li.closest(".period");
+            if (period) {
+              period.classList.remove("closed");
+              var ph = period.querySelector(".p-head");
+              if (ph) ph.setAttribute("aria-expanded", "true");
+            }
+            if (li.classList.contains("foldable")) {
+              li.classList.remove("closed");
+              var lh = li.querySelector(".row-head");
+              if (lh) lh.setAttribute("aria-expanded", "true");
+            }
+          }
+          mkFlash(li);
+        }
+      }
+
+      /* ---------- 划重点（本机保存，刷新重开都在；换设备不同步） ----------
+         每条一个星标，点按切换。标记存在 localStorage，键用现有编号
+         （填空/考前/必会题号、课件与书的文件名、条文 id）或条目内容
+         哈希（时间线、圣门弟子等无编号的），内容小改、增删条目后
+         尽量不丢。分享版没有这套代码，不同步。 */
+      var MK_LS_KEY = "st-review-marks-v1";
+      var MK_STAR_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>';
+      var markSet = {};
+      var MK_REGISTRY = [], MK_BY_LOC = {}, MK_BY_KEY = {};
+      var mkSaveWarned = false;
+      function mkLoad() {
+        try {
+          var raw = window.localStorage.getItem(MK_LS_KEY);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && data.marks && typeof data.marks === "object") markSet = data.marks;
+        } catch (e) { markSet = {}; }
+      }
+      function mkSave() {
+        try {
+          window.localStorage.setItem(MK_LS_KEY, JSON.stringify({ v: 1, marks: markSet }));
+        } catch (e) {
+          if (!mkSaveWarned) { mkSaveWarned = true; mkToast("本机保存失败，标记只在这次打开期间有效"); }
+        }
+      }
+      function mkToast(msg) {
+        var t = document.querySelector(".mk-toast");
+        if (!t) {
+          t = document.createElement("div");
+          t.className = "mk-toast"; t.setAttribute("role", "status");
+          document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        t.classList.add("on");
+        clearTimeout(t._hideT);
+        t._hideT = setTimeout(function () { t.classList.remove("on"); }, 3200);
+      }
+      function mkHash(prefix, identity) {
+        var h = 0x811c9dc5;
+        for (var i = 0; i < identity.length; i++) {
+          h ^= identity.charCodeAt(i);
+          h = (h * 0x01000193) >>> 0;
+        }
+        return prefix + ":" + h.toString(36) + "-" + identity.length.toString(36);
+      }
+      function mkEscAttr(s) { return esc(String(s)).replace(/"/g, "&quot;"); }
+      function mkBtnHtml(entry, abs) {
+        var on = !!markSet[entry.key];
+        return '<button type="button" class="mark-btn' + (abs ? " mark-abs" : "") + (on ? " on" : "") +
+          '" data-mark-key="' + mkEscAttr(entry.key) + '" aria-pressed="' + on +
+          '" aria-label="' + (on ? "取消重点：" : "标记为重点：") + mkEscAttr(entry.title) + '">' +
+          MK_STAR_SVG + "</button>";
+      }
+      /* 搜索结果里的星标：按位置编码找条目，找不到（如前言）就不出星标 */
+      function mkStarHtml(loc) {
+        var entry = MK_BY_LOC[loc];
+        return entry ? mkBtnHtml(entry, false) : "";
+      }
+      function mkAdd(loc, group, sub, title, key, el, place, wrap) {
+        if (!el) return;
+        if (MK_BY_KEY[key]) {
+          var n = 2;
+          while (MK_BY_KEY[key + "#" + n]) n += 1;
+          key = key + "#" + n;
+        }
+        var entry = { loc: loc, group: group, sub: sub || "", title: title, key: key, el: el, wrap: wrap || "" };
+        MK_REGISTRY.push(entry);
+        MK_BY_LOC[loc] = entry;
+        MK_BY_KEY[key] = entry;
+        var root = el;
+        if (place === "wrap") {
+          root = document.createElement("div");
+          root.className = "mark-wrap";
+          el.parentNode.insertBefore(root, el);
+          root.appendChild(el);
+          entry.el = root;
+          root.insertAdjacentHTML("beforeend", mkBtnHtml(entry, true));
+        } else {
+          el.insertAdjacentHTML("beforeend", mkBtnHtml(entry, place === "abs"));
+        }
+        root.dataset.markKey = key;
+        root.classList.toggle("is-marked", !!markSet[key]);
+      }
+      function mkFlatSections(sec) {
+        var out = [];
+        sec.groups.forEach(function (g) {
+          g.items.forEach(function (it) { out.push({ grp: g.title, it: it }); });
+        });
+        return out;
+      }
+      (function mkBuildRegistry() {
+        mkLoad();
+        var els, flat, i;
+        els = document.querySelectorAll("#view-0 .items li");
+        flat = mkFlatSections(DATA.sections[0]);
+        flat.forEach(function (x, idx) {
+          mkAdd("tl:" + idx, "时间线", x.grp, x.it,
+            mkHash("tl", x.grp + "|" + x.it), els[idx], "append", "ol-items");
+        });
+        els = document.querySelectorAll("#view-1 .person");
+        flat = mkFlatSections(DATA.sections[1]);
+        flat.forEach(function (x, idx) {
+          mkAdd("ppl:" + idx, "圣门弟子", x.grp, x.it,
+            mkHash("ppl", x.grp + "|" + x.it), els[idx], "append", "person-card");
+        });
+        els = document.querySelectorAll("#view-2 .basic-card");
+        DATA.sections[2].groups[0].items.forEach(function (it, idx) {
+          var j = it.indexOf("：");
+          mkAdd("basic:" + idx, "基本知识", "", j > 0 ? it.slice(0, j) : it,
+            mkHash("basic", it), els[idx], "abs", "");
+        });
+        els = document.querySelectorAll("#view-8 .axis-item");
+        AXIS_FLAT.forEach(function (x, idx) {
+          mkAdd("ax:" + x.id, "双历时间轴", x.era, x.it[4],
+            mkHash("ax", x.era + "|" + x.it[4] + "|" + x.it[3]), els[idx], "abs", "axis");
+        });
+        els = document.querySelectorAll("#view-9 .cmp-branch");
+        i = 0;
+        COMPARE.forEach(function (g) {
+          g.branches.forEach(function (b, bi) {
+            mkAdd("cmp:" + g.id + "-" + bi, "对比图谱", g.t, g.t + " · " + b.n,
+              mkHash("cmp", g.id + "|" + b.n + "|" + b.s), els[i++], "abs", "");
+          });
+        });
+        els = document.querySelectorAll("#view-10 .clause-card");
+        CLAUSES.forEach(function (c, idx) {
+          mkAdd("cl:" + c.id, "条文清单", "", c.t, "cl:" + c.id, els[idx], "abs", "");
+        });
+        els = document.querySelectorAll("#view-7 [data-kj]");
+        LECTURES.forEach(function (l, idx) {
+          mkAdd("kj:" + idx, "课件", "", l[1], "kj:" + l[3], els[idx], "wrap", "");
+        });
+        els = document.querySelectorAll("#view-5 [data-book]");
+        BOOKS.forEach(function (b, idx) {
+          mkAdd("book:" + idx, "其他资料", "书籍", "《" + b.title + "》",
+            "book:" + b.file, els[idx], "wrap", "");
+        });
+        els = document.querySelectorAll("#view-5 .qa");
+        i = 0;
+        BIHUI.sections.forEach(function (sec) {
+          sec.blocks.forEach(function (b) {
+            if (b[0] !== "q") return;
+            mkAdd("bh:qa-" + b[1], "必会问答", sec.title, b[2],
+              "bh:" + b[1], els[i++], "abs", "");
+          });
+        });
+        els = document.querySelectorAll("#view-11 .cf-row");
+        i = 0;
+        CONFUSE.forEach(function (g) {
+          g.rows.forEach(function (r) {
+            mkAdd("cf:" + i, "易混人物", g.t, r[0],
+              mkHash("cf", r[0] + "|" + r[1]), els[i], "append", "cf-card");
+            i += 1;
+          });
+        });
+        els = document.querySelectorAll("#quiz-fill [data-qno]");
+        i = 0;
+        QUIZ.forEach(function (sec) {
+          sec.qs.forEach(function (q) {
+            mkAdd("fill:" + q[0], "填空自测", sec.title, q[1],
+              "fill:" + q[0], els[i++], "abs", "");
+          });
+        });
+        els = document.querySelectorAll("#quiz-think .think-card");
+        DATA.sections[3].groups[0].items.forEach(function (it, idx) {
+          mkAdd("think:" + idx, "思考题", "", it,
+            mkHash("think", it), els[idx], "abs", "");
+        });
+        els = document.querySelectorAll("#quiz-kq .qa");
+        i = 0;
+        KAOQIAN.forEach(function (sec) {
+          sec.qs.forEach(function (q) {
+            mkAdd("kq:" + q[0], "考前答疑", sec.title, q[2],
+              "kq:" + q[0], els[i++], "abs", "");
+          });
+        });
+        mkUpdateCount();
+      })();
+      function mkMarkedCount() {
+        return MK_REGISTRY.filter(function (e) { return !!markSet[e.key]; }).length;
+      }
+      function mkUpdateCount() {
+        var el = document.getElementById("marksCount");
+        if (el) el.textContent = mkMarkedCount();
+      }
+      function mkPaint(key) {
+        var on = !!markSet[key];
+        var entry = MK_BY_KEY[key];
+        document.querySelectorAll('[data-mark-key="' + key + '"]').forEach(function (el) {
+          if (el.classList.contains("mark-btn")) {
+            el.classList.toggle("on", on);
+            el.setAttribute("aria-pressed", String(on));
+            if (entry) el.setAttribute("aria-label",
+              (on ? "取消重点：" : "标记为重点：") + entry.title);
+          } else {
+            el.classList.toggle("is-marked", on);
+          }
+        });
+        document.querySelectorAll("#view-search li[data-mark-loc]").forEach(function (li) {
+          var e = MK_BY_LOC[li.dataset.markLoc];
+          if (e && e.key === key) li.classList.toggle("is-marked", on);
+        });
+        mkUpdateCount();
+      }
+      function mkPaintAll() {
+        MK_REGISTRY.forEach(function (e) { mkPaint(e.key); });
+        mkRqSync();
+      }
+      function mkToggle(key) {
+        if (markSet[key]) delete markSet[key];
+        else markSet[key] = Date.now();
+        mkSave();
+        mkPaint(key);
+        return !!markSet[key];
+      }
+      /* 随机抽查卡上的星标，与自测区同一条题共用标记 */
+      function mkRqSync() {
+        var btn = document.getElementById("rqMarkBtn");
+        if (!btn) return;
+        if (typeof rqCurrent === "undefined" || !rqCurrent) { btn.hidden = true; return; }
+        var m = rqCurrent.id.match(/^(fill|think|kq)-(\d+)$/);
+        if (!m) { btn.hidden = true; return; }
+        var loc = m[1] === "think" ? "think:" + (Number(m[2]) - 1) : m[1] + ":" + m[2];
+        var entry = MK_BY_LOC[loc];
+        if (!entry) { btn.hidden = true; return; }
+        btn.hidden = false;
+        if (!btn.innerHTML) btn.innerHTML = MK_STAR_SVG;
+        btn.dataset.markKey = entry.key;
+        var on = !!markSet[entry.key];
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", String(on));
+        btn.setAttribute("aria-label", (on ? "取消重点：" : "标记为重点：") + entry.title);
+      }
+      function mkCloneEntry(entry) {
+        var clone = entry.el.cloneNode(true);
+        clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+        clone.removeAttribute("id");
+        clone.classList.remove("flash", "bh-flash", "quiz-hide");
+        clone.hidden = false;
+        if (clone.classList.contains("foldable")) clone.classList.add("closed");
+        clone.querySelectorAll(".row-head, .qa-head, .bh-fold-head").forEach(function (h) {
+          h.setAttribute("aria-expanded", "false");
+        });
+        var wrap = document.createElement("div");
+        wrap.className = "mk-entry";
+        if (entry.wrap === "ol-items") {
+          var ol = document.createElement("ol");
+          ol.className = "card items mk-ol";
+          ol.appendChild(clone);
+          wrap.appendChild(ol);
+        } else if (entry.wrap === "person-card" || entry.wrap === "cf-card") {
+          var card = document.createElement("div");
+          card.className = "card mk-person-card";
+          card.appendChild(clone);
+          wrap.appendChild(card);
+        } else if (entry.wrap === "axis") {
+          var aol = document.createElement("ol");
+          aol.className = "card axis-list mk-axis";
+          aol.appendChild(clone);
+          wrap.appendChild(aol);
+        } else {
+          wrap.appendChild(clone);
+        }
+        return wrap;
+      }
+      function mkWireCloneAudio(root) {
+        root.querySelectorAll(".ar-audio").forEach(function (box) {
+          var au = box.querySelector("audio");
+          var btn = box.querySelector(".aa-play");
+          var seek = box.querySelector(".aa-seek");
+          if (!au || !btn) return;
+          var dur = parseFloat(box.dataset.dur) || 0;
+          function paint() {
+            var p = dur ? Math.min(1, au.currentTime / dur) : 0;
+            if (seek) {
+              seek.value = Math.round(p * 1000);
+              seek.style.setProperty("--p", (p * 100) + "%");
+            }
+          }
+          btn.addEventListener("click", function () {
+            if (au.paused) {
+              root.querySelectorAll(".ar-audio audio").forEach(function (o) {
+                if (o !== au) o.pause();
+              });
+              var pr = au.play();
+              if (pr && pr.catch) pr.catch(function () { box.classList.add("failed"); });
+            } else au.pause();
+          });
+          au.addEventListener("play", function () { box.classList.add("playing"); });
+          au.addEventListener("pause", function () { box.classList.remove("playing"); });
+          au.addEventListener("ended", function () { au.currentTime = 0; paint(); });
+          au.addEventListener("loadedmetadata", function () {
+            if (isFinite(au.duration) && au.duration) { dur = au.duration; paint(); }
+          });
+          au.addEventListener("timeupdate", paint);
+          if (seek) seek.addEventListener("input", function () {
+            if (!dur) return;
+            au.currentTime = (seek.value / 1000) * dur;
+            paint();
+          });
+          paint();
+        });
+      }
+      function renderMarks(raw) {
+        var view = document.getElementById("view-marks");
+        if (!view) return;
+        var q = (raw || "").trim();
+        var needles = q ? needlesFor(q) : null;
+        var marked = MK_REGISTRY.filter(function (e) { return !!markSet[e.key]; });
+        var shown = marked.filter(function (e) {
+          return !needles || hitNeedle(
+            e.group + e.sub + e.title + e.el.textContent, needles);
+        });
+        view.innerHTML = "";
+        var head = document.createElement("div");
+        head.className = "view-head";
+        head.innerHTML = "<h2>我的重点</h2>" +
+          '<span class="stat" id="mkStat">共 ' + marked.length + " 条" +
+          (q ? " · 含「" + esc(q) + "」的 " + shown.length + " 条" : "") + "</span>" +
+          (marked.length
+            ? '<button type="button" class="ghost mk-clear" id="mkClear">清空全部</button>'
+            : "");
+        view.appendChild(head);
+        if (!marked.length) {
+          view.insertAdjacentHTML("beforeend",
+            '<div class="res-empty"><span class="star">' + STAR(36) +
+            "</span>还没有标记的条目</div>");
+          return;
+        }
+        if (!shown.length) {
+          view.insertAdjacentHTML("beforeend",
+            '<div class="res-empty"><span class="star">' + STAR(36) +
+            "</span>没有找到「" + esc(q) + "」相关的重点</div>");
+        }
+        var curGroup = null, curSub = null, groupEl = null;
+        shown.forEach(function (entry) {
+          if (entry.group !== curGroup) {
+            curGroup = entry.group; curSub = null;
+            groupEl = document.createElement("div");
+            groupEl.className = "res-group mk-group";
+            var n = shown.filter(function (e) { return e.group === curGroup; }).length;
+            groupEl.innerHTML = '<div class="rg-head"><span class="sec">' + esc(curGroup) +
+              '</span><span class="grp">' + n + " 条</span></div>";
+            view.appendChild(groupEl);
+          }
+          if (entry.sub && entry.sub !== curSub) {
+            curSub = entry.sub;
+            var subEl = document.createElement("div");
+            subEl.className = "mk-sub";
+            subEl.textContent = curSub;
+            groupEl.appendChild(subEl);
+          }
+          groupEl.appendChild(mkCloneEntry(entry));
+        });
+        mkWireCloneAudio(view);
+        var clearBtn = document.getElementById("mkClear");
+        if (clearBtn) {
+          var armT = null;
+          clearBtn.addEventListener("click", function () {
+            if (!clearBtn.classList.contains("arm")) {
+              clearBtn.classList.add("arm");
+              clearBtn.textContent = "确认清空？";
+              armT = setTimeout(function () {
+                clearBtn.classList.remove("arm");
+                clearBtn.textContent = "清空全部";
+              }, 3000);
+              return;
+            }
+            clearTimeout(armT);
+            markSet = {};
+            mkSave();
+            mkPaintAll();
+            renderMarks(qEl.value);
+          });
+        }
+      }
+      function mkRemoveFromMarks(btn) {
+        var entryEl = btn.closest(".mk-entry");
+        if (!entryEl) return;
+        var groupEl = entryEl.closest(".mk-group");
+        entryEl.remove();
+        if (groupEl) {
+          groupEl.querySelectorAll(".mk-sub").forEach(function (sub) {
+            var next = sub.nextElementSibling;
+            if (!next || next.classList.contains("mk-sub")) sub.remove();
+          });
+          var left = groupEl.querySelectorAll(".mk-entry").length;
+          if (!left) groupEl.remove();
+          else {
+            var grp = groupEl.querySelector(".rg-head .grp");
+            if (grp) grp.textContent = left + " 条";
+          }
+        }
+        if (!document.querySelector("#view-marks .mk-entry")) {
+          renderMarks(qEl.value);
+          return;
+        }
+        var stat = document.getElementById("mkStat");
+        if (stat) {
+          var q = qEl.value.trim();
+          var leftShown = document.querySelectorAll("#view-marks .mk-entry").length;
+          stat.textContent = "共 " + mkMarkedCount() + " 条" +
+            (q ? " · 含「" + q + "」的 " + leftShown + " 条" : "");
+        }
+      }
+      document.addEventListener("click", function (e) {
+        var star = e.target.closest(".mark-btn[data-mark-key]");
+        if (star) {
+          var nowOn = mkToggle(star.dataset.markKey);
+          if (!nowOn && MODE === "marks" && star.closest("#view-marks")) {
+            mkRemoveFromMarks(star);
+          }
+          return;
+        }
+        var cfName = e.target.closest(".cf-name[data-goto]");
+        if (cfName) { mkGoto(cfName.dataset.goto); return; }
+        if (MODE === "marks") {
+          var headBtn = e.target.closest("#view-marks .row-head, #view-marks .qa-head, #view-marks .bh-fold-head");
+          if (headBtn) {
+            var foldable = headBtn.closest(".foldable");
+            if (foldable) {
+              var closed = !foldable.classList.contains("closed");
+              foldable.classList.toggle("closed", closed);
+              headBtn.setAttribute("aria-expanded", closed ? "false" : "true");
+              if (closed) foldable.querySelectorAll(".ar-audio audio").forEach(function (au) { au.pause(); });
+            }
+            return;
+          }
+          var kjBtn = e.target.closest("#view-marks [data-kj], #view-marks [data-book]");
+          if (kjBtn) {
+            var isBook = kjBtn.hasAttribute("data-book");
+            var idx = isBook ? kjBtn.dataset.book : kjBtn.dataset.kj;
+            mkEnsureData();
+            goTab(isBook ? 5 : 7, true);
+            var orig = document.querySelector(
+              (isBook ? '#view-5 [data-book="' : '#view-7 [data-kj="') + idx + '"]');
+            if (orig) orig.click();
+          }
+        }
+      });
+      /* 切回易混人物页签时，搜索框已清空，筛选也跟着重置（组别筛选保留） */
+      tabsEl.addEventListener("click", function (b) {
+        var btn = b.target.closest(".tab");
+        if (btn && btn.dataset.tab === "11") filterConfuse();
+      });
+      /* 另一个标签页改了标记，这边同步过来 */
+      window.addEventListener("storage", function (e) {
+        if (e.key !== MK_LS_KEY) return;
+        mkLoad();
+        mkPaintAll();
+        if (MODE === "marks") renderMarks(qEl.value);
+      });
+
+      /* ---------- 放大键：全页字号 100/115/130/150 四档 ----------
+         档位存本机（键 st-review-font-scale-v1），刷新重开保持；
+         头部小脚本在正文画出来之前就把档位套上，不闪一下。
+         分享版没有这套代码，不同步。 */
+      var FS_LS_KEY = "st-review-font-scale-v1";
+      var FS_LEVELS = [1, 1.15, 1.3, 1.5];
+      var fsIdx = 0;
+      try {
+        var fsSaved = parseInt(window.localStorage.getItem(FS_LS_KEY), 10);
+        if (fsSaved >= 0 && fsSaved < FS_LEVELS.length) fsIdx = fsSaved;
+      } catch (e) {}
+      var zoomPctEl = document.getElementById("zoomPct");
+      var zoomOutBtn = document.getElementById("zoomOut");
+      var zoomInBtn = document.getElementById("zoomIn");
+      function fsPaint() {
+        zoomPctEl.textContent = Math.round(FS_LEVELS[fsIdx] * 100) + "%";
+        zoomOutBtn.disabled = fsIdx <= 0;
+        zoomInBtn.disabled = fsIdx >= FS_LEVELS.length - 1;
+      }
+      function fsApply(idx, keepPlace) {
+        idx = Math.max(0, Math.min(FS_LEVELS.length - 1, idx));
+        var doc = document.documentElement;
+        var ratio = 0;
+        if (keepPlace && window.scrollY > 0 && doc.scrollHeight > 0) {
+          ratio = window.scrollY / doc.scrollHeight;
+        }
+        fsIdx = idx;
+        doc.style.setProperty("--fs", String(FS_LEVELS[idx]));
+        doc.style.setProperty("--fs-inv", String(1 / FS_LEVELS[idx]));
+        doc.dataset.zoom = String(idx);
+        fsPaint();
+        try { window.localStorage.setItem(FS_LS_KEY, String(idx)); } catch (e) {}
+        /* 放大后文档变长，按原比例把阅读位置找回来；
+           顶栏高度也可能跟着变（页签换行），一并重测 */
+        requestAnimationFrame(function () {
+          if (ratio > 0) {
+            var de = document.documentElement;
+            var prev = de.style.scrollBehavior;
+            de.style.scrollBehavior = "auto";
+            window.scrollTo(0, ratio * de.scrollHeight);
+            de.style.scrollBehavior = prev;
+          }
+          measureChrome();
+        });
+      }
+      zoomOutBtn.addEventListener("click", function () { fsApply(fsIdx - 1, true); });
+      zoomInBtn.addEventListener("click", function () { fsApply(fsIdx + 1, true); });
+      /* 另一个标签页改了档位，这边同步过来 */
+      window.addEventListener("storage", function (e) {
+        if (e.key !== FS_LS_KEY) return;
+        var v = parseInt(e.newValue, 10);
+        if (v >= 0 && v < FS_LEVELS.length && v !== fsIdx) fsApply(v, true);
+      });
+      fsApply(fsIdx, false);
     </script>
   </body>
 </html>
