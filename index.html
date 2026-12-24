@@ -3460,7 +3460,7 @@
         var cards = sec.groups.map(function (g) {
           var rows = g.items.map(function (it) {
             no += 1;
-            var m = it.match(/^(.+?)（(.+)）$/);
+            var m = it.match(/^(.+)（([^（）]+)）$/);
             var nm = m ? m[1] : it, ds = m ? m[2] : null;
             var detail = PEOPLE_DETAIL[no - 1];
             return '<div class="person foldable closed"><span class="no">' + pad(no, 2) + '</span><div class="p-main">' +
@@ -6244,7 +6244,7 @@
         var sec = DATA.sections[1], no = 0;
         sec.groups.forEach(function (g, gi) {
           g.items.forEach(function (it) {
-            var m = it.match(/^(.+?)（(.+)）$/);
+            var m = it.match(/^(.+)（([^（）]+)）$/);
             var item = {
               idx: no,
               name: m ? m[1] : it,
