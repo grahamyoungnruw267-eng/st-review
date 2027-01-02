@@ -1028,6 +1028,7 @@
       }
       /* 圣训四卷沿用书籍卡片样式，独立成组 */
       /* 必会问答和书之间隔一条带八角星的线 */
+      .exam-sec { margin-top: 44px; }
       .misc-bh { position: relative; margin-top: 48px; padding-top: 34px; border-top: 1px solid var(--line); }
       .misc-bh .misc-star {
         position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
@@ -5296,8 +5297,9 @@
       (function renderBihui() {
         var html = '<div class="bh-wrap">' +
           '<div class="view-head"><h2>其他资料</h2>' +
-          '<span class="stat">三本书 · 必会问答 110 道</span></div>' +
+          '<span class="stat">三本书 · 结业试卷与解析 · 必会问答 110 道</span></div>' +
           '<div id="bookShelf"></div>' +
+          '<div id="examShelf"></div>' +
           '<div class="misc-bh"><span class="misc-star">' + STAR(20) + "</span>" +
           '<div class="view-head"><h2>必会问答</h2>' +
           '<span class="stat">信仰、礼拜与封斋 · 110 道</span></div>' +
@@ -5879,8 +5881,30 @@
       document.getElementById("bookShelf").innerHTML =
         '<div class="book-grid">' + BOOKS.map(bookCardHtml).join("") + "</div>";
 
+      /* 结业考核试卷与解析，打开方式和课件、书籍一致，走站内阅读器 */
+      var EXAM = [
+        { title: "圣史结业考核试卷", sub: "文字还原版", by: "填空 30 分 · 简答 66 分 · 开放 4 分", pages: 4, file: "exam-paper.pdf", size: "736 KB" },
+        { title: "圣史结业考核试卷解析", sub: "参考答案与得分点", by: "填空逐题解析 · 简答八题 · 开放题示例", pages: 8, file: "exam-analysis.pdf", size: "1.0 MB" }
+      ];
+      document.getElementById("examShelf").innerHTML =
+        '<div class="exam-sec"><div class="view-head"><h2>结业考核试卷</h2>' +
+        '<span class="stat">试卷 · 解析</span></div>' +
+        '<div class="book-grid">' + EXAM.map(function (b, i) {
+          return '<button type="button" class="card book-card" data-exam="' + i + '">' +
+            '<span class="book-main"><span class="book-title">' + esc(b.title) + "</span>" +
+            '<span class="book-sub">' + esc(b.sub) + "</span>" +
+            '<span class="book-by">' + esc(b.by) + "</span>" +
+            '<span class="kj-meta">' + b.pages + " 页 · " + b.size + "</span></span>" +
+            '<span class="kj-go">' + KJ_CHEV + "</span></button>";
+        }).join("") + "</div></div>";
+
       /* 课件和书在阅读器里长得一样，差别只在标题、返回到哪一栏、下载文件名 */
       function kjDocInfo(kind, i) {
+        if (kind === "exam") {
+          var e = EXAM[i];
+          return { pages: e.pages, url: "assets/pdf/" + e.file, back: "其他资料",
+            vtitle: esc(e.title), title: e.title, dl: e.title + ".pdf", err: "这份试卷没能载入" };
+        }
         if (kind === "book") {
           var b = BOOKS[i];
           return { pages: b.pages, url: "assets/pdf/" + b.file, back: "其他资料",
@@ -6118,7 +6142,7 @@
         kjEl.viewer.hidden = true;
         document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
-        var btn = document.querySelector("[" + (kj.kind === "book" ? "data-book" : "data-kj") + '="' + kj.idx + '"]');
+        var btn = document.querySelector("[" + (kj.kind === "book" ? "data-book" : kj.kind === "exam" ? "data-exam" : "data-kj") + '="' + kj.idx + '"]');
         if (btn) btn.focus({ preventScroll: true });
       }
 
@@ -6127,6 +6151,9 @@
       });
       document.querySelectorAll("[data-book]").forEach(function (b) {
         b.addEventListener("click", function () { if (BOOKS[Number(b.dataset.book)].file) kjOpenDoc("book", Number(b.dataset.book)); });
+      });
+      document.querySelectorAll("[data-exam]").forEach(function (b) {
+        b.addEventListener("click", function () { kjOpenDoc("exam", Number(b.dataset.exam)); });
       });
       kjEl.back.addEventListener("click", kjClose);
       kjEl.prev.addEventListener("click", function () { kjGoPage(kj.page - 1); });
