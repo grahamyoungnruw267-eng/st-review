@@ -2267,9 +2267,6 @@
         <a class="kj-icon-btn" id="kjOpen" href="#" target="_blank" rel="noopener" aria-label="在新窗口打开这份 PDF" title="在新窗口打开">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5"/></svg>
         </a>
-        <a class="kj-icon-btn" id="kjDown" href="#" download aria-label="下载这份 PDF" title="下载">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M4.5 19.5h15"/></svg>
-        </a>
       </div>
       <div class="kj-stage" id="kjStage">
         <div class="kj-page" id="kjPageWrap"><canvas id="kjCanvas"></canvas></div>
@@ -5922,7 +5919,7 @@
       };
       var kjEl = {};
       ["kjViewer", "kjStage", "kjCanvas", "kjPageWrap", "kjState", "kjVTitle", "kjBack",
-       "kjOpen", "kjDown", "kjPrev", "kjNext", "kjPageInput", "kjTotal", "kjSlider",
+       "kjOpen", "kjPrev", "kjNext", "kjPageInput", "kjTotal", "kjSlider",
        "kjZoomOut", "kjZoomIn", "kjPct", "kjFit"].forEach(function (id) {
         kjEl[id.slice(2).toLowerCase()] = document.getElementById(id);
       });
@@ -6082,8 +6079,6 @@
         kjEl.vtitle.innerHTML = info.vtitle;
         kjEl.vtitle.title = info.title;
         kjEl.open.href = info.url;
-        kjEl.down.href = info.url;
-        kjEl.down.setAttribute("download", info.dl);
         kjEl.stage.scrollLeft = 0;
         kjEl.stage.scrollTop = 0;
         if (same) {
