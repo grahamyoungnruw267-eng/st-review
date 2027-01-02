@@ -2242,6 +2242,7 @@
       <section class="view" id="view-5"></section>
       <section class="view" id="view-11"></section>
       <section class="view" id="view-12"></section>
+      <section class="view" id="view-13"></section>
       <section class="view" id="view-search"></section>
       <section class="view" id="view-marks"></section>
       <section class="view" id="view-quiz"></section>
@@ -3487,7 +3488,7 @@
  ]
 ];
 
-      var TAB_LABELS = ["时间线", "圣门弟子", "基本知识", "思考题", "家谱图", "其他资料", "考前答疑", "课件", "", "对比图谱", "条文清单"];
+      var TAB_LABELS = ["时间线", "圣门弟子", "基本知识", "思考题", "家谱图", "其他资料", "考前答疑", "课件", "", "对比图谱", "条文清单", "易混人物", "笔记展示", "结业试卷"];
       var STAR = function (s) {
         return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">' +
           '<rect x="9" y="9" width="22" height="22"/>' +
@@ -5297,9 +5298,8 @@
       (function renderBihui() {
         var html = '<div class="bh-wrap">' +
           '<div class="view-head"><h2>其他资料</h2>' +
-          '<span class="stat">三本书 · 结业试卷与解析 · 必会问答 110 道</span></div>' +
+          '<span class="stat">三本书 · 必会问答 110 道</span></div>' +
           '<div id="bookShelf"></div>' +
-          '<div id="examShelf"></div>' +
           '<div class="misc-bh"><span class="misc-star">' + STAR(20) + "</span>" +
           '<div class="view-head"><h2>必会问答</h2>' +
           '<span class="stat">信仰、礼拜与封斋 · 110 道</span></div>' +
@@ -5886,8 +5886,8 @@
         { title: "圣史结业考核试卷", sub: "文字还原版", by: "填空 30 分 · 简答 66 分 · 开放 4 分", pages: 4, file: "exam-paper.pdf", size: "736 KB" },
         { title: "圣史结业考核试卷解析", sub: "参考答案与得分点", by: "填空逐题解析 · 简答八题 · 开放题示例", pages: 8, file: "exam-analysis.pdf", size: "1.0 MB" }
       ];
-      document.getElementById("examShelf").innerHTML =
-        '<div class="exam-sec"><div class="view-head"><h2>结业考核试卷</h2>' +
+      document.getElementById("view-13").innerHTML =
+        '<div class="view-head"><h2>结业试卷</h2>' +
         '<span class="stat">试卷 · 解析</span></div>' +
         '<div class="book-grid">' + EXAM.map(function (b, i) {
           return '<button type="button" class="card book-card" data-exam="' + i + '">' +
@@ -5896,13 +5896,13 @@
             '<span class="book-by">' + esc(b.by) + "</span>" +
             '<span class="kj-meta">' + b.pages + " 页 · " + b.size + "</span></span>" +
             '<span class="kj-go">' + KJ_CHEV + "</span></button>";
-        }).join("") + "</div></div>";
+        }).join("") + "</div>";
 
       /* 课件和书在阅读器里长得一样，差别只在标题、返回到哪一栏、下载文件名 */
       function kjDocInfo(kind, i) {
         if (kind === "exam") {
           var e = EXAM[i];
-          return { pages: e.pages, url: "assets/pdf/" + e.file, back: "其他资料",
+          return { pages: e.pages, url: "assets/pdf/" + e.file, back: "结业试卷",
             vtitle: esc(e.title), title: e.title, dl: e.title + ".pdf", err: "这份试卷没能载入" };
         }
         if (kind === "book") {
@@ -6725,6 +6725,8 @@
         '<span class="t">' + TAB_LABELS[4] + '</span><span class="c">' + FAM_COUNT + " 人</span></button>" +
         '<button type="button" class="tab" role="tab" data-tab="7" aria-selected="false">' +
         '<span class="t">' + TAB_LABELS[7] + '</span><span class="c">' + LECTURES.length + " 份</span></button>" +
+        '<button type="button" class="tab" role="tab" data-tab="13" aria-selected="false">' +
+        '<span class="t">' + TAB_LABELS[13] + '</span><span class="c">' + EXAM.length + " 份</span></button>" +
         /* 其他资料排在最后一栏（三本书 + 必会问答）；视图编号仍是 5，搜索定位等引用都不用改 */
         '<button type="button" class="tab" role="tab" data-tab="5" aria-selected="false">' +
         '<span class="t">' + TAB_LABELS[5] + '</span><span class="c">' + BOOKS.length + " 册 · " + BH_TOTAL + " 道</span></button>" +
